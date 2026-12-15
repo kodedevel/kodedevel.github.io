@@ -91,6 +91,15 @@
       "link": "/post/android/compose-state.html"
     },
     {
+      "title": "جت‌پک کامپوز در اندروید: تعامل کاربر با برنامه از طریق TextField",
+      "description": "بررسی و استفاده از TextField در جت‌پک کامپوز و استفاده از الگوی State Hoisting در TextField به همراه مثال های عملی.",
+      "author": "یونس سلیمانی",
+      "datePublished": "2026-12-16",
+      "lastModified": "",
+      "imgCover": "/resources/image/android/cover_compose_textfield.png",
+      "link": "/post/android/compose-textfield.html"
+    },
+    {
       "title": "دیتا بایندینگ در اندروید",
       "description": "با استفاده از کتابخونه ی دیتابایندینگ (Data Binding) در اندروید میتونیم UI رو به داده ها وصل کنید و به سادگی و با حداقل کد، ویو رو آپدیت کنیم در این مطلب به فعال سازی و پیاده سازی دیتابایندینگ در اندروید می پردازیم.",
       "author": "یونس سلیمانی",
