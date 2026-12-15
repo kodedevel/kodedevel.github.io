@@ -1,0 +1,603 @@
+---
+layout: default
+---
+
+<article>
+
+    <nav class="toc">
+        <div>دسترسی سریع</div>
+        <ul>
+            <li>
+                <a href="#p0">معرفی و استفاده از TextField</a>
+            </li>
+            <li>
+                <a href="#p1">مورد مطالعه (مثال) ها</a>
+            </li>
+            <li>
+                <a href="#p2">خلاصه</a>
+            </li>
+        </ul>
+    </nav>
+
+    <section id="p0">
+        <h2>معرفی و استفاده از TextField</h2>
+        <p>یکی دیگه از کامپوننت های تعاملی در جت‌پک کامپوز تابع <strong>تکست فیلد (TextField)</strong> است؛ با استفاده
+            از TextField در جت‌پک کامپوز کاربر مقداری رو به عنوان ورودی به برنامه می‌ده و برنامه ورودی رو پردازش می‌کنه.
+        </p>
+
+        <p>فرم کلی:</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+@Composable
+fun TextField()
+                </pre>
+            </div>
+        </div>
+
+        <p>تابع TextField در کامپوز به عنوان OutlinedTextField نیز تعریف شده است و این تابع به لحاظ ظاهری با TextField
+            فرق داره.</p>
+
+        <p>در جدول زیر پارامتر های تابع TextField شرح داده شده است.</p>
+
+
+        <table class="table-uml">
+            <thead>
+                <tr>
+                    <th>&lt;&lt;Function&gt;&gt;</th>
+                </tr>
+                <tr>
+                    <th>TextField</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        modifier: Modifier
+                    </td>
+                    <td>
+                        مقدار Modifier رو بهش پاس میدیم.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        value: String
+                    </td>
+                    <td>
+                        مقداری که کاربر به صورت String وارد میکنه رو دریافت می کنه.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        onValueChange: (String) -&gt; Unit
+                    </td>
+                    <td>
+                        زمانی که مقدار ورودی توسط کاربر تغییر کنه از مقدار جدید با خبر میشه.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        maxLines: Int
+                    </td>
+                    <td>
+                        تعداد خط هایی که کاربر میتونه داخل TextField بنویسه رو محدود میکنه.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        minLines: Int
+                    </td>
+                    <td>
+                        حداقل خط هایی که کاربر باید بنویسه رو تعیین میکنه.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        label: @Composable (() -&gt; Unit)? = null
+                    </td>
+                    <td>
+                        با صدا زدن تابع کامپوز Text داخلش، میتونیم برای TextField یک Label تعریف کنیم.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        placeHolder: @Composable (() -&gt; Unit)? = null
+                    </td>
+                    <td>
+                        با صدا زدن تابع کامپوز Text داخلش، میتونیم برای TextField یک PlaceHolder تعریف کنیم PlaceHolder
+                        یک راهنمایی است و زمانی که داخل TextField خالی باشه کاربر رو راهنمایی میکنه که چه متنی داخل
+                        TextField تایپ کنه.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        shape: Shape
+                    </td>
+                    <td>
+                        شکل TextField رو باهاش تعریف می‌کنیم.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        leadingIcon: @Composable () -> Unit
+                    </td>
+                    <td>
+                        با صدا زدن توابعی مانند Icon میتونیم یک Icon در ابتدای TextField تعریف کنیم.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        trailingIcon: @Composable () -> Unit
+                    </td>
+                    <td>
+                        با صدا زدن توابعی مانند Icon میتونیم یک ایکون در انتهای TextField تعریف کنیم.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        keyboardOptions: KeyboardOptions(...)
+                    </td>
+                    <td>
+                        گزینه های صفحه کلید رو هنگام تایپ تعیین میکنه مثلا صفحه کلید فقط عددی باشه و...
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        keyboardActions: KeyboardActions(...)
+                    </td>
+                    <td>
+                        به عنوان مثال اگه ImeAction در KeyboardOptions برابر با Go باشه زمانی که روی Go در صفحه کلید
+                        کاربر کلیک کنه کد های داخل onGo در KeyboardActions اجرا میشه.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        textStyle: TextStyle
+                    </td>
+                    <td>
+                        استایل ورودی رو باهاش تعیین میکنیم.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <section>
+            <h3>استفاده از State Hoisting در TextField</h3>
+            <p>برای اینکه بتونیم به مقادیر TextField در سایر Composable ها دسترسی داشته باشیم از <a
+                    href="compose-state.html">State Hoisting</a> در TextField استفاده می‌کنیم.</p>
+
+            <div class="sample">
+                <div class="snippet-container">
+                    <pre class="snippet Kotlin">
+
+@Composable
+fun MyFunction(){
+    var input by mutableStateOf("")
+
+    MyTextField(input){
+        input = it
+    }
+}
+
+@Composable
+fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
+    TextField(
+        value = inputValue,
+        onValueChange = onValueChange
+    )
+}
+                    </pre>
+                </div>
+            </div>
+            <p>در بالا با هربار تغییر در مقدار TextField مقدار input توسط it تغییر میکنه و مقدار جدید input به TextField
+                برای نمایش پاس داده میشه.</p>
+        </section>
+
+
+        <p>در مثال زیر میخوایم کاربر با وارد کردن متن اعداد باینری و کد کاراکتر رشته رو نمایش بده.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            ShowTextTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding -&gt;
+                    var inputValue by remember {
+                        mutableStateOf("")
+                    }
+                    Box(modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)) {
+
+                        OutputDetails(
+                            text = inputValue,
+                            modifier = Modifier.align(Alignment.TopStart)
+                        )
+
+                        UserInput(value = inputValue, modifier = Modifier.align(Alignment.Center)) {
+                            inputValue = it
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun OutputDetails(text: String, modifier: Modifier = Modifier) {
+    val chars = text.toCharArray()
+    var bin = ""
+    var charCode = ""
+
+    for (ch in chars) {
+        bin = bin.plus(toBin(ch)).plus(" ")
+        charCode = charCode.plus(ch.code).plus(" ")
+    }
+    Column {
+        TextOut(text = "binary: $bin")
+        TextOut(text = "char code: $charCode")
+    }
+}
+
+@Composable
+fun TextOut(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        modifier = modifier,
+        fontSize = 16.sp,
+        textAlign = TextAlign.Start
+    )
+}
+
+@Composable
+fun UserInput(modifier: Modifier = Modifier, value: String, onChange: (String) -&gt; Unit) {
+    TextField(value = value, onValueChange = onChange, modifier = modifier)
+}
+
+fun toBin(ch: Char): String {
+    var charNumber = ch.code
+    var bin = ""
+    println(ch.code)
+    while (charNumber &gt;= 2) {
+        bin = bin.plus(charNumber % 2)
+        charNumber /= 2
+    }
+
+    if (charNumber &gt; 0)
+        bin = bin.plus(charNumber)
+
+    return bin.reversed()
+}
+                </pre>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section id="p1">
+        <h2>مورد مطالعه (مثال) ها</h2>
+
+        <p>در برنامه زیر میخوایم برنامه یک عدد بین 1 تا 100 رو تولید کنه و کاربر شروع به حدس زدن عدد کنه اگه عددی که
+            کاربر حدس می‌زنه کوچیک تر از عدد اصلی باشه پیغام کمتر بودن عدد و اگه بزرگ تر باشه پیغام بزرگ تر بودن عدد رو
+            نمایش بده و زمانی که عدد رو به درستی حدس زد برنامه قسمت شطرنجی رو نمایش بده و.</p>
+
+        <p>در این مثال برنامه تعداد حدس های اشتباه رو نشون میده و با دکمه ی Reset بازی از نو شروع میشه.</p>
+
+        <p>یک پروژه به نام <strong>Guess The Number</strong> ایجاد و کد های زیر رو در در کلاس MainActivity جایگذاری
+            کنید.</p>
+
+        <p>پروژه زیر به صورت کنسولی در بخش <a href="/post/java/loops.html">حلقه ها</a> در جاوا در قسمت <strong>حلقه
+                While</strong> به صورت مثال اورده شده است.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Keyboard
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ShapeDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.text.isDigitsOnly
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            GuessTheNumberTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    GuessTheNumberScreen(
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun GuessTheNumberScreen(modifier: Modifier = Modifier) {
+
+    var number by remember { mutableIntStateOf((1..100).random()) }
+
+    var input by remember { mutableStateOf("") }
+
+    var numberOfWrongGuesses by remember { mutableIntStateOf(0) }
+
+    var guessMessage by remember { mutableIntStateOf(R.string.guess_result) }
+
+    Box(modifier = modifier.fillMaxSize()) {
+
+        GuessDetails(
+            modifier = Modifier.align(Alignment.TopStart),
+            numberOfWrongGuesses = numberOfWrongGuesses
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.Center)
+                .padding(bottom = 70.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+
+            Result(guessMessage = guessMessage, number = number)
+
+            GuessField(userInput = input, keyboardActions = KeyboardActions(onGo = {
+                guessMessage = checkTheGuess(input, number)
+                if (isGuessWrong(guessMessage))
+                    numberOfWrongGuesses++
+            })) {
+                input = it
+            }
+
+            Spacer(Modifier.height(20.dp))
+
+            Control(onResetClick = {
+                number = (0..100).random()
+                numberOfWrongGuesses = 0
+                guessMessage = R.string.guess_result
+                input = ""
+
+            }, onCheckGuessClick = {
+                guessMessage = checkTheGuess(input, number)
+                if (isGuessWrong(guessMessage))
+                    numberOfWrongGuesses++
+            })
+        }
+
+    }
+}
+
+@Composable
+fun Control(onResetClick: () -> Unit, onCheckGuessClick: () -> Unit) {
+    Row {
+        Button(
+            onClick = onCheckGuessClick
+        ) {
+            Text("Check the guess")
+        }
+        IconButton(onClick = onResetClick) {
+            Icon(imageVector = Icons.Filled.Replay, contentDescription = "Reset number")
+        }
+    }
+}
+
+@Composable
+fun GuessField(
+    modifier: Modifier = Modifier,
+    userInput: String,
+    keyboardActions: KeyboardActions,
+    onValueChange: (String) -> Unit
+) {
+    OutlinedTextField(
+        modifier = modifier,
+        value = userInput,
+        onValueChange = onValueChange,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Go),
+        trailingIcon = {
+            Icon(Icons.Default.Keyboard, contentDescription = null)
+        },
+        maxLines = 1,
+        placeholder = {
+            Text(stringResource(R.string.text_field_guess_place_holder))
+        },
+        label = {
+            Text(stringResource(R.string.text_field_guess_label))
+        },
+        shape = ShapeDefaults.Large,
+        keyboardActions = keyboardActions,
+        textStyle = TextStyle(lineBreak = LineBreak.Simple, fontSize = 18.sp)
+
+    )
+}
+
+@Composable
+fun GuessDetails(modifier: Modifier = Modifier, numberOfWrongGuesses: Int) {
+
+    val wrongMessage = buildAnnotatedString {
+        append("Number of wrong guesses: ")
+        withStyle(SpanStyle(color = Color(0xFFFA0000))) {
+            append(numberOfWrongGuesses.toString())
+        }
+    }
+
+    Column(modifier = modifier) {
+        Text(
+            text = wrongMessage,
+            style = TextStyle(fontWeight = FontWeight.Bold, fontSize = 18.sp)
+        )
+    }
+}
+
+
+@Composable
+fun Result(modifier: Modifier = Modifier, guessMessage: Int, number: Int) {
+    Column(modifier = modifier
+        .padding(8.dp)
+        .fillMaxWidth()
+        .padding(8.dp)) {
+        Spacer(modifier = Modifier.height(40.dp))
+
+        val isWrongMessage = isGuessWrong(guessMessage)
+        Text(
+            text = number.toString(),
+            style = TextStyle(fontSize = 40.sp),
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .blur(radius = if (isWrongMessage) 18.dp else 0.dp)
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        Text(
+            stringResource(guessMessage),
+            style = TextStyle(fontWeight = FontWeight.Bold, fontSize = 18.sp),
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+        )
+    }
+}
+
+private fun checkTheGuess(input: String, number: Int): Int {
+    var guessResult = R.string.guess_message_invalid_input
+    if (input.isNotBlank() && input.isDigitsOnly()) {
+        guessResult = if (input.toInt() > number) {
+            R.string.guess_message_too_high
+        } else if (input.toInt() < number) {
+            R.string.guess_message_too_low
+        } else {
+            R.string.guess_message_correct
+        }
+    }
+
+    return guessResult
+}
+
+private fun isGuessWrong(guessResult: Int): Boolean {
+    return guessResult != R.string.guess_message_correct
+}
+
+private fun reset(onReset: () -> Unit){
+    onReset()
+}
+
+                </pre>
+            </div>
+        </div>
+
+    </section>
+    <section id="p2">
+        <h2>خلاصه</h2>
+        <ul>
+            <li>تابع TextField یکی از کامپوننت های تعاملی کاربر با برنامه است.</li>
+            <li>با استفاده از TextField کاربر میتونه یک متن از نوع String رو وارد و به برنامه برای پردازش ارسال کنه.
+            </li>
+            <li>برای TextField پیاده‌سازی های دیگه ای هم وجود داره از جمله OutlinedTextField که ظاهرش با TextField
+                متفاوته.
+            </li>
+            <li>برای دسترسی به مقادیر TextField در سایر Composable ها میتونیم از الگوی State Hoisting استفاده کنیم.</li>
+        </ul>
+    </section>
+
+</article>
+
+{% capture links %}
+<li>
+    <a href="/post/kotlin/functions.html">توابع در کاتلین</a>
+</li>
+<li>
+    <a href="/post/kotlin/anonymous-function-and-lambda.html">توابع لفظی در کاتلین</a>
+</li>
+<li>
+    <a href="/post/kotlin/higher-order-functions.html">توابع مرتبه بالا در کاتلین</a>
+</li>
+<li>
+    <a href="/post/android/compose-state.html">بررسی State در کامپوز</a>
+</li>
+<li>
+    <a href="/post/android/introduction.html">معرفی اندروید</a>
+</li>
+<li>
+    <a href="/post/kotlin/introduction.html">معرفی زبان کاتلین</a>
+</li>
+
+<li>
+    <a href="/post/blog/frameworks.html">فریم‌ورک چیست؟</a>
+</li>
+
+<li>
+    <a target="_blank" href="https://developer.android.com/develop/ui/compose/text">مطالعه در وبسایت رسمی اندروید</a>
+</li>
+{% endcapture %}
+
+
+{% include article-foot.html relative_links = links %}
