@@ -204,10 +204,10 @@ fun TextField(/*parameters*/)
 
 @Composable
 fun MyFunction(){
-    var input by mutableStateOf("")
+    var inputValue by mutableStateOf("")
 
-    MyTextField(input){
-        input = it
+    MyTextField(inputValue){
+        inputValue = it
     }
 }
 
@@ -221,20 +221,20 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
                     </pre>
                 </div>
             </div>
-            <p>در بالا با هربار تغییر در مقدار TextField مقدار input توسط it تغییر میکنه و مقدار جدید input به TextField
+            <p>در بالا با هربار تغییر در مقدار TextField مقدار inputValue توسط it تغییر میکنه و مقدار جدید inputValue به TextField
                 برای نمایش پاس داده میشه.</p>
         </section>
 
     </section>
 
-    <section>
+    <section id="p1">
         <h2>استفاده از KeyboardOptions و KeyboardActions</h2>
 
         <p>زمانی که کاربر شروع به نوشتن در TextField میکنه یک صفحه کلید مجازی توسط اندروید به وجود میاد و کاربر با
             استفاده از صفحه کلید میتونه متنی رو که میخواد بنویسه؛ با استفاده از پارامتر KeyboardOptions گزینه های صفحه
             کلید رو برای کاربر تعریف میکنیم.</p>
 
-        <table>
+        <table class="table-uml">
             <thead>
                 <tr>
                     <th colspan="2">KeyboardActions</th>
@@ -246,7 +246,7 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
                         imeAction: ImeAction
                     </td>
                     <td>
-                        زمانی که کاربر روی اینتر کیبورد کلیک میکنه مشخص میکنه، کلیک از چه نوعی باشه (ImeAction.GO,
+                        مشخص میکنه Ime، از چه نوعی باشه (ImeAction.GO,
                         ImeAction.Done, ImeAction.Send,...).
                     </td>
                 </tr>
@@ -265,11 +265,6 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
                     </td>
                     <td>
                         میتونیم اولین حرف یک کلمه یا اولین حرف هر کلمه در جمله داخل متن رو بزرگ کنیم.
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-
                     </td>
                 </tr>
                 <tr>
@@ -296,7 +291,7 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
         </p>
 
         <p>در جدول زیر به چندتا از پارمتر های KeyboardActions می پردازیم اغلب مشابه همدیگه هستن.</p>
-        <table>
+        <table class="table-uml">
             <thead>
                 <tr>
                     <th colspan="2">
@@ -392,7 +387,9 @@ fun MyTextField(modifier: Modifier = Modifier,inputValue: String, onValueChange:
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = {
             Toast.makeText(context, "On Done Clicked", Toast.LENGTH_SHORT).show()
-        })
+        },
+        modifier = modifier
+        )
     )
 }
                 </pre>
@@ -404,11 +401,11 @@ fun MyTextField(modifier: Modifier = Modifier,inputValue: String, onValueChange:
     <section id="p2">
         <h2>مورد مطالعه (مثال) ها</h2>
 
-        <p>در این قسمت چندتا مثال عملی از موارد گفته شده میخوایم نشون بدیم.
+        <p>در این قسمت چندتا مثال عملی از موارد گفته شده می‌زنیم.
         </p>
 
         <section>
-            <h3>برنامه نمایشی ثبت نام کاربر در اندروید</h3>
+            <h3>برنامه ثبت نام کاربر در اندروید</h3>
             <p>در مثال زیر میخوایم کاربر از طریق برنامه ثبت‌نام کنه.</p>
 
             <div class="sample">
@@ -602,10 +599,10 @@ fun toBin(ch: Char): String {
         <section>
             <h3>بازی حدس عدد</h3>
 
-            <p>در برنامه زیر میخوایم برنامه یک عدد بین 1 تا 100 رو تولید کنه و کاربر شروع به حدس زدن عدد کنه اگه عددی که
-                کاربر حدس می‌زنه کوچیک تر از عدد اصلی باشه پیغام کمتر بودن عدد و اگه بزرگ تر باشه پیغام بزرگ تر بودن عدد
+            <p>میخوایم در بازی یک عدد بین 1 تا 100 رو تولید بشه و کاربر شروع به حدس زدن عدد کنه اگه عددی که
+                کاربر حدس می‌زنه کوچیک تر از عدد اصلی باشه پیغام کمتر بودن عدد و اگه بزرگ تر باشه پیغام بزرگ تر بودن
                 رو
-                نمایش بده و زمانی که عدد رو به درستی حدس زد برنامه قسمت شطرنجی رو نمایش بده و.</p>
+                نمایش بده تا زمانی که حدس درست در بیاد و در بازی قسمت شطرنجی رو نمایش داده بشه.</p>
 
             <p>در این مثال برنامه تعداد حدس های اشتباه رو نشون میده و با دکمه ی Reset بازی از نو شروع میشه.</p>
 
