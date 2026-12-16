@@ -8,21 +8,24 @@ layout: default
         <div>دسترسی سریع</div>
         <ul>
             <li>
-                <a href="#p0">معرفی و استفاده از TextField</a>
+                <a href="#p0">معرفی TextField</a>
             </li>
             <li>
-                <a href="#p1">مورد مطالعه (مثال) ها</a>
+                <a href="#p1">استفاده از KeyboardOptions و KeyboardActions</a>
             </li>
             <li>
-                <a href="#p2">خلاصه</a>
+                <a href="#p2">مورد مطالعه (مثال) ها</a>
+            </li>
+            <li>
+                <a href="#p3">خلاصه</a>
             </li>
         </ul>
     </nav>
 
     <section id="p0">
         <h2>معرفی و استفاده از TextField</h2>
-        <p>یکی دیگه از کامپوننت های تعاملی در جت‌پک کامپوز تابع <strong>تکست فیلد (TextField)</strong> است؛ با استفاده
-            از TextField در جت‌پک کامپوز کاربر مقداری رو به عنوان ورودی به برنامه می‌ده و برنامه ورودی رو پردازش می‌کنه.
+        <p>یکی دیگه از کامپوننت های تعاملی در جت‌پک کامپوز تابع <strong>تکست فیلد (TextField)</strong> است؛ در TextField
+            کاربر مقداری رو به عنوان ورودی به برنامه می‌ده و برنامه ورودی رو پردازش می‌کنه.
         </p>
 
         <p>فرم کلی:</p>
@@ -31,13 +34,16 @@ layout: default
             <div class="snippet-container">
                 <pre class="snippet Kotlin">
 @Composable
-fun TextField(...)
+fun TextField(/*parameters*/)
                 </pre>
             </div>
         </div>
 
-        <p>تابع TextField در کامپوز به عنوان OutlinedTextField نیز تعریف شده است و این تابع به لحاظ ظاهری با TextField
-            فرق داره.</p>
+        <aside class="note">
+            <p class="note-head">توجه</p>
+            <p>علاوه بر TextField تابع OutlinedTextField نیز در کامپوز وجود داره، این دو تابع تو بعضی از ویژگی های ظاهری
+                و جزییات باهم فرق دارن.</p>
+        </aside>
 
         <p>در جدول زیر پارامتر های تابع TextField شرح داده شده است.</p>
 
@@ -136,19 +142,18 @@ fun TextField(...)
                 </tr>
                 <tr>
                     <td>
-                        keyboardOptions: KeyboardOptions(...)
+                        keyboardOptions: KeyboardOptions
                     </td>
                     <td>
-                        گزینه های صفحه کلید رو هنگام تایپ تعیین میکنه مثلا صفحه کلید فقط عددی باشه و...
+                        یک نمونه از KeyboardOptions رو بهش پاس میدیم.
                     </td>
                 </tr>
                 <tr>
                     <td>
-                        keyboardActions: KeyboardActions(...)
+                        keyboardActions: KeyboardActions
                     </td>
                     <td>
-                        به عنوان مثال اگه ImeAction در KeyboardOptions برابر با Go باشه زمانی که روی Go در صفحه کلید
-                        کاربر کلیک کنه کد های داخل onGo در KeyboardActions اجرا میشه.
+                        یک نمونه از KeyboardActions رو بهش پاس میدیم.
                     </td>
                 </tr>
                 <tr>
@@ -220,6 +225,264 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
                 برای نمایش پاس داده میشه.</p>
         </section>
 
+    </section>
+
+    <section>
+        <h2>استفاده از KeyboardOptions و KeyboardActions در TextField</h2>
+        <p>زمانی که کاربر شروع به نوشتن در TextField میکنه یک صفحه کلید مجازی توسط اندروید به وجود میاد و کاربر با
+            استفاده از صفحه کلید میتونه متنی رو که میخواد بنویسه؛ با استفاده از پارامتر KeyboardOptions گزینه های صفحه
+            کلید رو برای کاربر تعریف میکنیم.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="2">KeyboardActions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        imeAction: ImeAction
+                    </td>
+                    <td>
+                        زمانی که کاربر روی اینتر کیبورد کلیک میکنه مشخص میکنه، کلیک از چه نوعی باشه (ImeAction.GO,
+                        ImeAction.Done, ImeAction.Send,...).
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        keyboardType: KeyboardType
+                    </td>
+                    <td>
+                        نوع صفحه کلیدی که نمایش داده میشه رو مشخص میکنه (KeyboardType.Password, KeyboardType.Email,
+                        KeyboardType.Number,...).
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        capitalization: KeyboardCapitalization
+                    </td>
+                    <td>
+                        میتونیم اولین حرف یک کلمه یا اولین حرف هر کلمه در جمله داخل متن رو بزرگ کنیم.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        showKeyboardOnFocus: Boolean?
+                    </td>
+                    <td>
+                        اگه True باشه زمانی که روی TextField فوکوس وجود داره صفحه کلید نمایش داده میشه.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        autoCorrectEnabled: Boolean
+                    </td>
+                    <td>
+                        زمانی که True باشه کلمات اشتباه رو به طور خودکار تصحیح میکنه.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        <p>زمانی که کاربر روی Ime صفحه کلید (همون اینتر خودمون) کلیک کنه با KeyboardActions کلیک کاربر رو هندل میکنیم.</p>
+
+        <p>در جدول زیر به چندتا از پارمتر های KeyboardActions می پردازیم اغلب مشابه همدیگه هستن.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="2">
+                    KeyboardActions
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>
+                        onGo: (KeyboardActionScope.() -&gt; Unit)?
+                    </td>
+                    <td>
+                        زمانی که ImeAction در KeyboardOptions برابر با Go باشه داخل این تابع میتونیم کلیک کاربر روی صفحه
+                        کلید رو هندل کنیم.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        onDone: (KeyboardActionScope.() -&gt; Unit)?
+                    </td>
+                    <td>
+                        زمانی که ImeAction در KeyboardOptions برابر با Done باشه داخل این تابع میتونیم کلیک کاربر روی صفحه
+                        کلید رو هندل کنیم.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        onSearch: (KeyboardActionScope.() -&gt; Unit)?
+                    </td>
+                    <td>
+                        زمانی که ImeAction در KeyboardOptions برابر با Search باشه داخل این تابع میتونیم کلیک کاربر روی صفحه
+                        کلید رو هندل کنیم.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        onNext: (KeyboardActionScope.() -&gt; Unit)?
+                    </td>
+                    <td>
+                        زمانی که ImeAction در KeyboardOptions برابر با Next باشه داخل این تابع میتونیم کلیک کاربر روی صفحه
+                        کلید رو هندل کنیم.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        onSend: (KeyboardActionScope.() -&gt; Unit)?
+                    </td>
+                    <td>
+                        زمانی که ImeAction در KeyboardOptions برابر با Send باشه داخل این تابع میتونیم کلیک کاربر روی صفحه
+                        کلید رو هندل کنیم.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>در مثال زیر میخوایم برنامه با کلیک کاربر روی Ime یک پیغام نمایش بده.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            TextFieldDemoTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    var inputValue by remember{
+                        mutableStateOf("")
+                    }
+                    MyTextField(Modifier.padding(innerPadding), inputValue){
+                        inputValue = it
+                    }
+                }
+            }
+        }
+    }
+}
+@Composable
+fun MyTextField(modifier: Modifier = Modifier,inputValue: String, onValueChange: (String) -&gt; Unit){
+
+    val context = LocalContext.current
+
+    TextField(
+        value = inputValue,
+        onValueChange = onValueChange
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = {
+            Toast.makeText(context, "On Done Clicked", Toast.LENGTH_SHORT).show()
+        })
+    )
+}
+                </pre>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="p2">
+        <h2>مورد مطالعه (مثال) ها</h2>
+
+        <section>
+            <h3>برنامه نمایشی ثبت نام کاربر در اندروید</h3>
+<p>در مثال زیر میخوایم کاربر از طریق برنامه ثبت‌نام کنه.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            RegistrationTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    RegistrationField(Modifier.padding(innerPadding))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun RegistrationField(modifier: Modifier = Modifier){
+
+    var username by remember {
+        mutableStateOf("")
+    }
+    var password by remember {
+        mutableStateOf("")
+    }
+
+    var isError by remember {
+        mutableStateOf(false)
+    }
+
+    val context = LocalContext.current
+
+    Column(modifier = modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        OutlinedTextField(
+            value = username,
+            modifier = Modifier,
+            onValueChange = { username = it },
+            placeholder = { Text("Username") },
+            label = {Text("Username")}
+        )
+
+        Spacer(Modifier.height(20.dp))
+
+        OutlinedTextField(
+            value = password,
+            onValueChange =
+                { password = it },
+            placeholder = {
+                Text("Password")
+            },
+            label = {
+                Text("Password")
+            },
+            isError = isError,
+            supportingText = {
+                Text(if (isError) "The Length must be greater than or equal 8 " else "")
+            },
+            modifier = Modifier,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
+        )
+
+        Button(onClick = {
+            isError = password.length < 8
+            if (!isError)
+                Toast.makeText(context, "Registration was successful", Toast.LENGTH_SHORT).show()
+        }) {
+            Text("Register")
+        }
+    }
+}
+                </pre>
+            </div>
+        </div>
+
+
+        </section>
+
+        <section>
+            <h3>برنامه تبدیل حروف به اعداد باینری و کد کاراکتر</h3>
 
         <p>در مثال زیر میخوایم کاربر با وارد کردن متن اعداد باینری و کد کاراکتر رشته رو نمایش بده.</p>
 
@@ -325,89 +588,10 @@ fun toBin(ch: Char): String {
             </div>
         </div>
 
-        <p>در مثال زیر میخوایم کاربر از طریق برنامه ثبت‌نام کنه.</p>
+        </section>
 
-        <div class="sample">
-            <div class="snippet-container">
-                <pre class="snippet Kotlin">
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            RegistrationTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    RegistrationField(Modifier.padding(innerPadding))
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun RegistrationField(modifier: Modifier = Modifier){
-
-    var username by remember {
-        mutableStateOf("")
-    }
-    var password by remember {
-        mutableStateOf("")
-    }
-
-    var isError by remember {
-        mutableStateOf(false)
-    }
-
-    val context = LocalContext.current
-
-    Column(modifier = modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        OutlinedTextField(
-            value = username,
-            modifier = Modifier,
-            onValueChange = { username = it },
-            placeholder = { Text("Username") },
-            label = {Text("Username")}
-        )
-
-        Spacer(Modifier.height(20.dp))
-
-        OutlinedTextField(
-            value = password,
-            onValueChange =
-                { password = it },
-            placeholder = {
-                Text("Password")
-            },
-            label = {
-                Text("Password")
-            },
-            isError = isError,
-            supportingText = {
-                Text(if (isError) "The Length must be greater than or equal 8 " else "")
-            },
-            modifier = Modifier,
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
-        )
-
-        Button(onClick = {
-            isError = password.length < 8
-            if (!isError)
-                Toast.makeText(context, "Registration was successful", Toast.LENGTH_SHORT).show()
-        }) {
-            Text("Register")
-        }
-    }
-}
-                </pre>
-            </div>
-        </div>
-
-    </section>
-
-
-    <section id="p1">
-        <h2>مورد مطالعه (مثال) ها</h2>
+        <section>
+            <h3>بازی حدس عدد</h3>
 
         <p>در برنامه زیر میخوایم برنامه یک عدد بین 1 تا 100 رو تولید کنه و کاربر شروع به حدس زدن عدد کنه اگه عددی که
             کاربر حدس می‌زنه کوچیک تر از عدد اصلی باشه پیغام کمتر بودن عدد و اگه بزرگ تر باشه پیغام بزرگ تر بودن عدد رو
@@ -683,11 +867,13 @@ private fun reset(onReset: () -> Unit){
 
         <figure>
             <img src="/resources/image/android/guess_the_number_game.png" alt="بازی حدس عدد در جت‌پک کامپوز">
-            <figcaption>بازی حدس عدد در جت‌پک کامپوز</figcaption>
+            <figcaption>بازی حدس عدد در اندروید</figcaption>
         </figure>
 
+        </section>
+
     </section>
-    <section id="p2">
+    <section id="p3">
         <h2>خلاصه</h2>
         <ul>
             <li>تابع TextField یکی از کامپوننت های تعاملی کاربر با برنامه است.</li>
@@ -697,7 +883,8 @@ private fun reset(onReset: () -> Unit){
                 متفاوته.
             </li>
             <li>برای دسترسی به مقادیر TextField در سایر Composable ها میتونیم از الگوی State Hoisting استفاده کنیم.</li>
-            <li>با استفاده از visualTransformation میتونیم تعیین کنیم نوع متنی که نمایش داده میشه پسورد باشه یا متن معمولی.</li>
+            <li>با استفاده از visualTransformation میتونیم تعیین کنیم نوع متنی که نمایش داده میشه پسورد باشه یا متن
+                معمولی.</li>
         </ul>
     </section>
 
