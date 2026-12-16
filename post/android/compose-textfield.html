@@ -180,7 +180,9 @@ fun TextField(...)
                         visualTransformation: VisualTransformation
                     </td>
                     <td>
-                        نوع متن رو جهت نمایش مشخص می‌کنه که پسورد باشه یا متن معمولی مقدار پیشفرضش VisualTransfromation.None است و برای پسورد یک نمونه از VisualPasswordTransformation ایجاد میکنیم.
+                        نوع متن رو جهت نمایش مشخص می‌کنه که پسورد باشه یا متن معمولی مقدار پیشفرضش
+                        VisualTransfromation.None است و برای پسورد یک نمونه از VisualPasswordTransformation ایجاد
+                        میکنیم.
                     </td>
                 </tr>
             </tbody>
@@ -418,6 +420,27 @@ fun RegistrationField(modifier: Modifier = Modifier){
 
         <p>پروژه زیر به صورت کنسولی در بخش <a href="/post/java/loops.html">حلقه ها</a> در جاوا در قسمت <strong>حلقه
                 While</strong> به صورت مثال اورده شده است.</p>
+
+        <p>ابتدا مقادیر String رو در فایل string.xml به صورت زیر اضافه کنید.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet XML">
+&lt;resources&gt;
+    &lt;string name="app_name"&gt;Guess The Number&lt;/string&gt;
+    &lt;string name="guess_message_too_high"&gt;Your Guess is too High&lt;/string&gt;
+    &lt;string name="guess_message_too_low"&gt;Your Guess is too Low&lt;/string&gt;
+    &lt;string name="guess_message_correct"&gt;Guess is correct&lt;/string&gt;
+    &lt;string name="guess_message_invalid_input"&gt;Invalid input&lt;/string&gt;
+    &lt;string name="guess_result"&gt;Your Result goes here&lt;/string&gt;
+    &lt;string name="text_field_guess_label"&gt;Field&lt;/string&gt;
+    &lt;string name="text_field_guess_place_holder"&gt;Guess The Number&lt;/string&gt;
+&lt;/resources&gt;
+                        </pre>
+            </div>
+        </div>
+
+        <p>سپس کد های فایل MainActivity.kt رو به صورت زیر تغییر دهید.</p>
 
         <div class="sample">
             <div class="snippet-container">
