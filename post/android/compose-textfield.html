@@ -228,7 +228,8 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
     </section>
 
     <section>
-        <h2>استفاده از KeyboardOptions و KeyboardActions در TextField</h2>
+        <h2>استفاده از KeyboardOptions و KeyboardActions</h2>
+
         <p>زمانی که کاربر شروع به نوشتن در TextField میکنه یک صفحه کلید مجازی توسط اندروید به وجود میاد و کاربر با
             استفاده از صفحه کلید میتونه متنی رو که میخواد بنویسه؛ با استفاده از پارامتر KeyboardOptions گزینه های صفحه
             کلید رو برای کاربر تعریف میکنیم.</p>
@@ -291,14 +292,15 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
         </table>
 
 
-        <p>زمانی که کاربر روی Ime صفحه کلید (همون اینتر خودمون) کلیک کنه با KeyboardActions کلیک کاربر رو هندل میکنیم.</p>
+        <p>زمانی که کاربر روی Ime صفحه کلید (همون اینتر خودمون) کلیک کنه با KeyboardActions کلیک کاربر رو هندل میکنیم.
+        </p>
 
         <p>در جدول زیر به چندتا از پارمتر های KeyboardActions می پردازیم اغلب مشابه همدیگه هستن.</p>
         <table>
             <thead>
                 <tr>
                     <th colspan="2">
-                    KeyboardActions
+                        KeyboardActions
                     </th>
                 </tr>
             </thead>
@@ -318,7 +320,8 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
                         onDone: (KeyboardActionScope.() -&gt; Unit)?
                     </td>
                     <td>
-                        زمانی که ImeAction در KeyboardOptions برابر با Done باشه داخل این تابع میتونیم کلیک کاربر روی صفحه
+                        زمانی که ImeAction در KeyboardOptions برابر با Done باشه داخل این تابع میتونیم کلیک کاربر روی
+                        صفحه
                         کلید رو هندل کنیم.
                     </td>
                 </tr>
@@ -327,7 +330,8 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
                         onSearch: (KeyboardActionScope.() -&gt; Unit)?
                     </td>
                     <td>
-                        زمانی که ImeAction در KeyboardOptions برابر با Search باشه داخل این تابع میتونیم کلیک کاربر روی صفحه
+                        زمانی که ImeAction در KeyboardOptions برابر با Search باشه داخل این تابع میتونیم کلیک کاربر روی
+                        صفحه
                         کلید رو هندل کنیم.
                     </td>
                 </tr>
@@ -336,7 +340,8 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
                         onNext: (KeyboardActionScope.() -&gt; Unit)?
                     </td>
                     <td>
-                        زمانی که ImeAction در KeyboardOptions برابر با Next باشه داخل این تابع میتونیم کلیک کاربر روی صفحه
+                        زمانی که ImeAction در KeyboardOptions برابر با Next باشه داخل این تابع میتونیم کلیک کاربر روی
+                        صفحه
                         کلید رو هندل کنیم.
                     </td>
                 </tr>
@@ -345,7 +350,8 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
                         onSend: (KeyboardActionScope.() -&gt; Unit)?
                     </td>
                     <td>
-                        زمانی که ImeAction در KeyboardOptions برابر با Send باشه داخل این تابع میتونیم کلیک کاربر روی صفحه
+                        زمانی که ImeAction در KeyboardOptions برابر با Send باشه داخل این تابع میتونیم کلیک کاربر روی
+                        صفحه
                         کلید رو هندل کنیم.
                     </td>
                 </tr>
@@ -398,13 +404,16 @@ fun MyTextField(modifier: Modifier = Modifier,inputValue: String, onValueChange:
     <section id="p2">
         <h2>مورد مطالعه (مثال) ها</h2>
 
+        <p>در این قسمت چندتا مثال عملی از موارد گفته شده میخوایم نشون بدیم.
+        </p>
+
         <section>
             <h3>برنامه نمایشی ثبت نام کاربر در اندروید</h3>
-<p>در مثال زیر میخوایم کاربر از طریق برنامه ثبت‌نام کنه.</p>
+            <p>در مثال زیر میخوایم کاربر از طریق برنامه ثبت‌نام کنه.</p>
 
-        <div class="sample">
-            <div class="snippet-container">
-                <pre class="snippet Kotlin">
+            <div class="sample">
+                <div class="snippet-container">
+                    <pre class="snippet Kotlin">
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -475,8 +484,8 @@ fun RegistrationField(modifier: Modifier = Modifier){
     }
 }
                 </pre>
+                </div>
             </div>
-        </div>
 
 
         </section>
@@ -484,11 +493,11 @@ fun RegistrationField(modifier: Modifier = Modifier){
         <section>
             <h3>برنامه تبدیل حروف به اعداد باینری و کد کاراکتر</h3>
 
-        <p>در مثال زیر میخوایم کاربر با وارد کردن متن اعداد باینری و کد کاراکتر رشته رو نمایش بده.</p>
+            <p>در مثال زیر میخوایم کاربر با وارد کردن متن اعداد باینری و کد کاراکتر رشته رو نمایش بده.</p>
 
-        <div class="sample">
-            <div class="snippet-container">
-                <pre class="snippet Kotlin">
+            <div class="sample">
+                <div class="snippet-container">
+                    <pre class="snippet Kotlin">
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -585,31 +594,32 @@ fun toBin(ch: Char): String {
     return bin.reversed()
 }
                 </pre>
+                </div>
             </div>
-        </div>
 
         </section>
 
         <section>
             <h3>بازی حدس عدد</h3>
 
-        <p>در برنامه زیر میخوایم برنامه یک عدد بین 1 تا 100 رو تولید کنه و کاربر شروع به حدس زدن عدد کنه اگه عددی که
-            کاربر حدس می‌زنه کوچیک تر از عدد اصلی باشه پیغام کمتر بودن عدد و اگه بزرگ تر باشه پیغام بزرگ تر بودن عدد رو
-            نمایش بده و زمانی که عدد رو به درستی حدس زد برنامه قسمت شطرنجی رو نمایش بده و.</p>
+            <p>در برنامه زیر میخوایم برنامه یک عدد بین 1 تا 100 رو تولید کنه و کاربر شروع به حدس زدن عدد کنه اگه عددی که
+                کاربر حدس می‌زنه کوچیک تر از عدد اصلی باشه پیغام کمتر بودن عدد و اگه بزرگ تر باشه پیغام بزرگ تر بودن عدد
+                رو
+                نمایش بده و زمانی که عدد رو به درستی حدس زد برنامه قسمت شطرنجی رو نمایش بده و.</p>
 
-        <p>در این مثال برنامه تعداد حدس های اشتباه رو نشون میده و با دکمه ی Reset بازی از نو شروع میشه.</p>
+            <p>در این مثال برنامه تعداد حدس های اشتباه رو نشون میده و با دکمه ی Reset بازی از نو شروع میشه.</p>
 
-        <p>یک پروژه به نام <strong>Guess The Number</strong> ایجاد و کد های زیر رو در در کلاس MainActivity جایگذاری
-            کنید.</p>
+            <p>یک پروژه به نام <strong>Guess The Number</strong> ایجاد و کد های زیر رو در در کلاس MainActivity جایگذاری
+                کنید.</p>
 
-        <p>پروژه زیر به صورت کنسولی در بخش <a href="/post/java/loops.html">حلقه ها</a> در جاوا در قسمت <strong>حلقه
-                While</strong> به صورت مثال اورده شده است.</p>
+            <p>پروژه زیر به صورت کنسولی در بخش <a href="/post/java/loops.html">حلقه ها</a> در جاوا در قسمت <strong>حلقه
+                    While</strong> به صورت مثال اورده شده است.</p>
 
-        <p>ابتدا مقادیر String رو در فایل string.xml به صورت زیر اضافه کنید.</p>
+            <p>ابتدا مقادیر String رو در فایل string.xml به صورت زیر اضافه کنید.</p>
 
-        <div class="sample">
-            <div class="snippet-container">
-                <pre class="snippet XML">
+            <div class="sample">
+                <div class="snippet-container">
+                    <pre class="snippet XML">
 &lt;resources&gt;
     &lt;string name="app_name"&gt;Guess The Number&lt;/string&gt;
     &lt;string name="guess_message_too_high"&gt;Your Guess is too High&lt;/string&gt;
@@ -621,14 +631,14 @@ fun toBin(ch: Char): String {
     &lt;string name="text_field_guess_place_holder"&gt;Guess The Number&lt;/string&gt;
 &lt;/resources&gt;
                         </pre>
+                </div>
             </div>
-        </div>
 
-        <p>سپس کد های فایل MainActivity.kt رو به صورت زیر تغییر دهید.</p>
+            <p>سپس کد های فایل MainActivity.kt رو به صورت زیر تغییر دهید.</p>
 
-        <div class="sample">
-            <div class="snippet-container">
-                <pre class="snippet Kotlin">
+            <div class="sample">
+                <div class="snippet-container">
+                    <pre class="snippet Kotlin">
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -860,15 +870,15 @@ private fun reset(onReset: () -> Unit){
 }
 
                 </pre>
+                </div>
             </div>
-        </div>
 
-        <p>برنامه باید مشابه زیر باشه.</p>
+            <p>برنامه باید مشابه زیر باشه.</p>
 
-        <figure>
-            <img src="/resources/image/android/guess_the_number_game.png" alt="بازی حدس عدد در جت‌پک کامپوز">
-            <figcaption>بازی حدس عدد در اندروید</figcaption>
-        </figure>
+            <figure>
+                <img src="/resources/image/android/guess_the_number_game.png" alt="بازی حدس عدد در جت‌پک کامپوز">
+                <figcaption>بازی حدس عدد در اندروید</figcaption>
+            </figure>
 
         </section>
 

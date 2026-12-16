@@ -92,7 +92,7 @@
     },
     {
       "title": "جت‌پک کامپوز در اندروید: تعامل کاربر با برنامه از طریق TextField",
-      "description": "بررسی و استفاده از TextField در جت‌پک کامپوز و استفاده از الگوی State Hoisting در TextField به همراه مثال های عملی.",
+      "description": "بررسی TextField در جت‌پک کامپوز، استفاده از الگوی State Hoisting و بررسی KeyboardOptions و KeyboardActions در TextField به همراه مثال های عملی.",
       "author": "یونس سلیمانی",
       "datePublished": "2026-12-16",
       "lastModified": "",
