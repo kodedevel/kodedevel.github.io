@@ -159,6 +159,30 @@ fun TextField(...)
                         استایل ورودی رو باهاش تعیین میکنیم.
                     </td>
                 </tr>
+                <tr>
+                    <td>
+                        supportingText: @Composable () -&gt; Unit
+                    </td>
+                    <td>
+                        یک متن به پایین TextField اضافه می‌کنه.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        isError: Boolean
+                    </td>
+                    <td>
+                        زمانی که کاربر یک متن اشتباه وارد کنه مقدارشو برابر با True میکنیم.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        visualTransformation: VisualTransformation
+                    </td>
+                    <td>
+                        نوع متن رو جهت نمایش مشخص می‌کنه که پسورد باشه یا متن معمولی مقدار پیشفرضش VisualTransfromation.None است و برای پسورد یک نمونه از VisualPasswordTransformation ایجاد میکنیم.
+                    </td>
+                </tr>
             </tbody>
         </table>
 
@@ -294,6 +318,84 @@ fun toBin(ch: Char): String {
         bin = bin.plus(charNumber)
 
     return bin.reversed()
+}
+                </pre>
+            </div>
+        </div>
+
+        <p>در مثال زیر میخوایم کاربر از طریق برنامه ثبت‌نام کنه.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            RegistrationTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    RegistrationField(Modifier.padding(innerPadding))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun RegistrationField(modifier: Modifier = Modifier){
+
+    var username by remember {
+        mutableStateOf("")
+    }
+    var password by remember {
+        mutableStateOf("")
+    }
+
+    var isError by remember {
+        mutableStateOf(false)
+    }
+
+    val context = LocalContext.current
+
+    Column(modifier = modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        OutlinedTextField(
+            value = username,
+            modifier = Modifier,
+            onValueChange = { username = it },
+            placeholder = { Text("Username") },
+            label = {Text("Username")}
+        )
+
+        Spacer(Modifier.height(20.dp))
+
+        OutlinedTextField(
+            value = password,
+            onValueChange =
+                { password = it },
+            placeholder = {
+                Text("Password")
+            },
+            label = {
+                Text("Password")
+            },
+            isError = isError,
+            supportingText = {
+                Text(if (isError) "The Length must be greater than or equal 8 " else "")
+            },
+            modifier = Modifier,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
+        )
+
+        Button(onClick = {
+            isError = password.length < 8
+            if (!isError)
+                Toast.makeText(context, "Registration was successful", Toast.LENGTH_SHORT).show()
+        }) {
+            Text("Register")
+        }
+    }
 }
                 </pre>
             </div>
