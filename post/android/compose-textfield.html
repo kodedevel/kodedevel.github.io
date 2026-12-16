@@ -181,7 +181,7 @@ fun TextField(...)
                     </td>
                     <td>
                         نوع متن رو جهت نمایش مشخص می‌کنه که پسورد باشه یا متن معمولی مقدار پیشفرضش
-                        VisualTransfromation.None است و برای پسورد یک نمونه از VisualPasswordTransformation ایجاد
+                        VisualTransformation.None است و برای پسورد یک نمونه از PasswordVisualTransformation ایجاد
                         میکنیم.
                     </td>
                 </tr>
@@ -548,7 +548,7 @@ fun GuessTheNumberScreen(modifier: Modifier = Modifier) {
             Spacer(Modifier.height(20.dp))
 
             Control(onResetClick = {
-                number = (0..100).random()
+                number = (1..100).random()
                 numberOfWrongGuesses = 0
                 guessMessage = R.string.guess_result
                 input = ""
@@ -697,6 +697,7 @@ private fun reset(onReset: () -> Unit){
                 متفاوته.
             </li>
             <li>برای دسترسی به مقادیر TextField در سایر Composable ها میتونیم از الگوی State Hoisting استفاده کنیم.</li>
+            <li>با استفاده از visualTransformation میتونیم تعیین کنیم نوع متنی که نمایش داده میشه پسورد باشه یا متن معمولی.</li>
         </ul>
     </section>
 
