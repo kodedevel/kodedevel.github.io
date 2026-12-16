@@ -204,7 +204,9 @@ fun TextField(/*parameters*/)
 
 @Composable
 fun MyFunction(){
-    var inputValue by mutableStateOf("")
+    var inputValue by remember {
+        mutableStateOf("")
+    }
 
     MyTextField(inputValue){
         inputValue = it
@@ -287,10 +289,9 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
         </table>
 
 
-        <p>زمانی که کاربر روی Ime صفحه کلید (همون اینتر خودمون) کلیک کنه با KeyboardActions کلیک کاربر رو هندل میکنیم.
-        </p>
+        <p>ابتدا نوع Ime رو توسط KeyboardOptions مشخص می‌کنیم و سپس میتونیم با KeyboardActions کلیک روی Ime صفحه کلید رو هندل کنیم.</p>
 
-        <p>در جدول زیر به چندتا از پارمتر های KeyboardActions می پردازیم اغلب مشابه همدیگه هستن.</p>
+        <p>در جدول زیر به چندتا از پارمتر های KeyboardActions می پردازیم.</p>
         <table class="table-uml">
             <thead>
                 <tr>
@@ -353,7 +354,7 @@ fun MyTextField(inputValue: String, onValueChange: (String) -&gt; Unit){
             </tbody>
         </table>
 
-        <p>در مثال زیر میخوایم برنامه با کلیک کاربر روی Ime یک پیغام نمایش بده.</p>
+        <p>در مثال زیر میخوایم برنامه با کلیک روی Ime یک پیغام نمایش بده.</p>
 
         <div class="sample">
             <div class="snippet-container">
@@ -383,7 +384,7 @@ fun MyTextField(modifier: Modifier = Modifier,inputValue: String, onValueChange:
 
     TextField(
         value = inputValue,
-        onValueChange = onValueChange
+        onValueChange = onValueChange,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = {
             Toast.makeText(context, "On Done Clicked", Toast.LENGTH_SHORT).show()
@@ -488,9 +489,9 @@ fun RegistrationField(modifier: Modifier = Modifier){
         </section>
 
         <section>
-            <h3>برنامه تبدیل حروف به اعداد باینری و کد کاراکتر</h3>
+            <h3>برنامه تبدیل حروف به اعداد باینری و کد کاراکتر (ASCII)</h3>
 
-            <p>در مثال زیر میخوایم کاربر با وارد کردن متن اعداد باینری و کد کاراکتر رشته رو نمایش بده.</p>
+            <p>در مثال زیر میخوایم کاربر با وارد کردن متن اعداد باینری و کد کاراکتر (ASCII) رشته رو نمایش بده.</p>
 
             <div class="sample">
                 <div class="snippet-container">
@@ -599,10 +600,10 @@ fun toBin(ch: Char): String {
         <section>
             <h3>بازی حدس عدد</h3>
 
-            <p>میخوایم در بازی یک عدد بین 1 تا 100 رو تولید بشه و کاربر شروع به حدس زدن عدد کنه اگه عددی که
-                کاربر حدس می‌زنه کوچیک تر از عدد اصلی باشه پیغام کمتر بودن عدد و اگه بزرگ تر باشه پیغام بزرگ تر بودن
+            <p>میخوایم در بازی یک عدد بین 1 تا 100 تولید بشه و کاربر شروع به حدس زدن عدد کنه اگه عددی که
+                کاربر حدس می‌زنه کوچیک تر از عدد اصلی باشه پیغام کمتر بودن عدد و اگه بزرگ تر باشه پیغام بیشتر بودن
                 رو
-                نمایش بده تا زمانی که حدس درست در بیاد و در بازی قسمت شطرنجی رو نمایش داده بشه.</p>
+                نمایش بده زمانی که حدس درست بیاد عدد در قسمت شطرنجی نمایش داده میشه.</p>
 
             <p>در این مثال برنامه تعداد حدس های اشتباه رو نشون میده و با دکمه ی Reset بازی از نو شروع میشه.</p>
 
@@ -631,7 +632,7 @@ fun toBin(ch: Char): String {
                 </div>
             </div>
 
-            <p>سپس کد های فایل MainActivity.kt رو به صورت زیر تغییر دهید.</p>
+            <p>سپس کد های فایل MainActivity.kt رو به صورت زیر تغییر بدید.</p>
 
             <div class="sample">
                 <div class="snippet-container">
