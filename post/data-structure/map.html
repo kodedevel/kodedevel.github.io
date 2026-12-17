@@ -484,6 +484,14 @@ function toArray(): Entry&lt;K, V&gt;[]{
 
     <p>برای راحتی یک دسترسی سریع به پیاده‌سازی ها با زبان های مختلف رو در زیر قرار دادیم.</p>
 
+    <p>علاوه بر این میتونید پیاده‌سازی ها رو در <a
+        href="https://github.com/kodedevel/Examples/tree/main/data-structure">گیت‌هاب</a> ببینید و دانلود کنید.</p>
+
+    <aside class="note">
+      <p class="note-head">توجه</p>
+      <p>برای پیاده‌سازی Map از <a href="/post/data-structure/linkedlist.html">لیست پیوندی</a> استفاده
+        کردیم.</p>
+    </aside>
 
     <nav class="toc">
       <div>پیاده‌سازی map در زبان های مختلف</div>
@@ -507,11 +515,10 @@ function toArray(): Entry&lt;K, V&gt;[]{
       <h3>پیاده‌سازی map با زبان جاوا</h3>
       <p>در زیر یک map رو به صورت <a href="/post/java/generics.html">جنریک</a> با جاوا پیاده میکنیم.</p>
 
+
       <div class="sample">
         <div class="snippet-container">
           <pre class="snippet Java">
-import java.util.LinkedList;
-
 public class MyHashMap&lt;K, V&gt; {
 
     private static final int DEFAULT_CAPACITY = 16;
@@ -522,16 +529,19 @@ public class MyHashMap&lt;K, V&gt; {
 
     private int size = 0;
 
-    private LinkedList&lt;Entry&lt;K, V&gt;&gt;[] buckets;
+    private MyLinkedList&lt;Entry&lt;K, V&gt;&gt;[] buckets;
 
     public MyHashMap(int capacity, float loadFactor) {
-        if (loadFactor &lt;= 0 || loadFactor &gt; 1)
+        if (loadFactor &lt;= 0 || loadFactor &gt; 1) {
             throw new IllegalArgumentException("load factor should be greater than 0 and less than or equal 1");
-        if (capacity &lt;= 0) throw new IllegalArgumentException("Capacity can not be zero or less");
+        }
+        if (capacity &lt;= 0) {
+            throw new IllegalArgumentException("Capacity can not be zero or less");
+        }
         this.loadFactor = loadFactor;
         this.capacity = capacity;
 
-        buckets = (LinkedList&lt;Entry&lt;K, V&gt;&gt;[]) new LinkedList[capacity];
+        buckets = (MyLinkedList&lt;Entry&lt;K, V&gt;&gt;[]) new MyLinkedList[capacity];
     }
 
     public MyHashMap(int capacity) {
@@ -543,69 +553,76 @@ public class MyHashMap&lt;K, V&gt; {
     }
 
     public int hash(K key) {
-        if (key == null) return -1;
+        if (key == null) {
+            return -1;
+        }
 
         int h = key.hashCode();
         h = h ^ (h &gt;&gt;&gt; 16);
 
-        return h &amp; (capacity - 1);
+        return h & (capacity - 1);
     }
 
     public V get(K key) {
 
         int index = hash(key);
-        LinkedList&lt;Entry&lt;K, V&gt;&gt; bucket = buckets[index];
+        MyLinkedList&lt;Entry&lt;K, V&gt;&gt; bucket = buckets[index];
 
         if (bucket != null) {
-            for (Entry&lt;K, V&gt; entry : bucket)
-                if (entry.getKey().equals(key))
-                    return entry.getValue();
+
+            for(int i=0; i&lt;bucket.getSize(); i++){
+                if(bucket.get(i).getKey().equals(key)){
+                    return bucket.get(i).value;
+                }
+            }
         }
 
         return null;
     }
 
     public boolean containsKey(K key) {
-        if (containsKey(key)){
 
-            int index = hash(key);
-            LinkedList&lt;Entry&lt;K, V&gt;&gt; bucket = buckets[index];
+        int index = hash(key);
+        MyLinkedList&lt;Entry&lt;K, V&gt;&gt; bucket = buckets[index];
 
-            for (int i=0; i&lt;bucket.size(); i++){
-                if (bucket.get(i).getKey().equals(key)) {
-                    size--;
-                    return bucket.remove(i).getValue();
-                }
+        for (int i = 0; i &lt; bucket.getSize(); i++) {
+            if (bucket.get(i).getKey().equals(key)) {
+                return true;
             }
-
         }
 
-        return null;
+        return false;
     }
 
     public V put(K key, V value) {
 
         int index = hash(key);
 
-        if (index &lt; 0) return null;
+        if (index &lt; 0) {
+            return null;
+        }
 
-        if (size &gt;= capacity * loadFactor) resize();
+        if (size &gt;= capacity * loadFactor) {
+            resize();
+        }
 
-        LinkedList&lt;Entry&lt;K, V&gt;&gt; bucket = buckets[index];
+        MyLinkedList&lt;Entry&lt;K, V&lt;&lt; bucket = buckets[index];
 
         if (containsKey(key)) {
 
-            for (Entry&lt;K, V&gt; entry : bucket) {
-                if (entry.getKey().equals(key)) {
-                    return entry.setValue(value);
+            for(int i=0; i&lt;bucket.getSize(); i++){
+                if(bucket.get(i).getKey().equals(key)){
+                    return bucket.get(i).setValue(value);
                 }
             }
 
         } else {
 
-            if (bucket == null)  buckets[index] = new LinkedList&lt;&gt;();
+            if (bucket == null) {
+                buckets[index] = new MyLinkedList&lt;&gt;();
+            }
 
-            buckets[index].add(new Entry&lt;&gt;(key, value));
+            buckets[index].addLast(new Entry&lt;&gt;(key, value));
 
             size++;
         }
@@ -615,13 +632,13 @@ public class MyHashMap&lt;K, V&gt; {
 
     public V remove(K key) {
 
-        if (containsKey(key)){
+        if (containsKey(key)) {
 
             int index = hash(key);
-            LinkedList&lt;Entry&lt;K, V&gt;&gt; bucket = buckets[index];
+            MyLinkedList&lt;Entry&lt;K, V&gt;&gt; bucket = buckets[index];
 
-            for (int i=0; i&lt;bucket.size(); i++){
-                if (bucket.get(i).getKey().equals(key)){
+            for (int i = 0; i &lt; bucket.getSize(); i++) {
+                if (bucket.get(i).getKey().equals(key)) {
                     size--;
                     return bucket.remove(i).getValue();
                 }
@@ -637,38 +654,38 @@ public class MyHashMap&lt;K, V&gt; {
         Entry&lt;K, V&gt;[] entries = (Entry&lt;K, V&gt;[]) new Entry[size];
 
         int index = 0;
-        for (LinkedList&lt;Entry&lt;K, V&gt;&gt; list : buckets) {
+        for (MyLinkedList&lt;Entry&lt;K, V&gt;&gt; list : buckets) {
             if (list != null) {
-                for (Entry&lt;K, V&gt; entry : list) {
-                    if (entry != null) {
-                        entries[index++] = entry;
-                    }
+
+                for(int i=0; i &lt; list.getSize(); i++){
+                    if(list.get(i) != null)
+                    entries[index++] = list.get(i);
                 }
             }
         }
 
         return entries;
-    
+
     }
 
     public int getSize() {
         return size;
     }
 
-    public boolean isEmpty(){
+    public boolean isEmpty() {
         return size == 0;
     }
 
     private void resize() {
-        LinkedList&lt;Entry&lt;K, V&gt;&gt;[] oldBuckets = buckets;
+        MyLinkedList&lt;Entry&lt;K, V&gt;&gt;[] oldBuckets = buckets;
         size = 0;
         capacity *= 2;
-        buckets = (LinkedList&lt;Entry&lt;K, V&gt;&gt;[]) new LinkedList[capacity];
+        buckets = (MyLinkedList&lt;Entry&lt;K, V&gt;&gt;[]) new MyLinkedList[capacity];
 
-        for (LinkedList&lt;Entry&lt;K, V&gt;&gt; bucket : oldBuckets) {
+        for (MyLinkedList&lt;Entry&lt;K, V&gt;&gt; bucket : oldBuckets) {
             if (bucket != null) {
-                for (Entry&lt;K, V&gt; entry : bucket) {
-                    put(entry.getKey(), entry.getValue());
+                for(int i=0; i< bucket.getSize(); i++){
+                    put(bucket.get(i).getKey(), bucket.get(i).getValue());
                 }
             }
         }
@@ -677,24 +694,25 @@ public class MyHashMap&lt;K, V&gt; {
     @Override
     public String toString() {
 
-
         StringBuilder sb = new StringBuilder();
 
         sb.append("[ ");
 
-                for(LinkedList&lt;Entry&lt;K, V&gt;&gt; bucket : buckets){
-                    if (bucket != null)
-                        for (Entry&lt;K, V&gt; entry : bucket)
-                            sb.append(entry).append(" ");
+        for (MyLinkedList&lt;Entry&lt;K, V&gt;&gt; bucket : buckets) {
+            if (bucket != null) {
+                for(int i=0; i &lt; bucket.getSize(); i++){
+                    sb.append(bucket.get(i)).append(" ");
                 }
+            }
+        }
 
-                    sb.append(" ]");
+        sb.append(" ]");
 
         return sb.toString();
     }
 
-
     public static class Entry&lt;K, V&gt; {
+
         private final K key;
         private V value;
 
@@ -736,6 +754,8 @@ public class MyHashMap&lt;K, V&gt; {
       <div class="sample">
         <div class="snippet-container">
           <pre class="snippet Kotlin">
+import java.util.LinkedList
+            
 class MyHashMap&lt;K, V&gt; (var capacity: Int = DEFAULT_CAPACITY,val loadFactor: Float = DEFAULT_LOAD_FACTOR) {
 
     var size: Int = 0
