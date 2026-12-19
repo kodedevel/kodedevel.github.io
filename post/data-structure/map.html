@@ -493,6 +493,9 @@ function toArray(): Entry&lt;K, V&gt;[]{
         کردیم.</p>
     </aside>
 
+
+    <p>میتونید سورس کد ها رو در <a href="https://github.com/kodedevel/Examples/tree/main/data-structure">گیت‌هاب</a> دانلود کنید.</p>
+
     <nav class="toc">
       <div>پیاده‌سازی map در زبان های مختلف</div>
       <ul>
@@ -585,6 +588,10 @@ public class MyHashMap&lt;K, V&gt; {
         int index = hash(key);
         MyLinkedList&lt;Entry&lt;K, V&gt;&gt; bucket = buckets[index];
 
+        if(bucket == null){
+          return false;
+        }
+
         for (int i = 0; i &lt; bucket.getSize(); i++) {
             if (bucket.get(i).getKey().equals(key)) {
                 return true;
@@ -630,6 +637,7 @@ public class MyHashMap&lt;K, V&gt; {
         return value;
     }
 
+    //It needs to implement remove(index) function in MyLinkedList
     public V remove(K key) {
 
         if (containsKey(key)) {
@@ -754,14 +762,12 @@ public class MyHashMap&lt;K, V&gt; {
       <div class="sample">
         <div class="snippet-container">
           <pre class="snippet Kotlin">
-import java.util.LinkedList
-            
 class MyHashMap&lt;K, V&gt; (var capacity: Int = DEFAULT_CAPACITY,val loadFactor: Float = DEFAULT_LOAD_FACTOR) {
 
     var size: Int = 0
         private set
 
-    private var buckets: Array&lt;LinkedList&lt;Entry&lt;K?, V?&gt;&gt;?&gt;
+    private var buckets: Array&lt;MyLinkedList&lt;Entry&lt;K?, V?&gt;&gt;?&gt;
 
     init {
         require(!(loadFactor &lt;= 0 || loadFactor &gt; 1)) { "load factor should be greater than 0 and less than or equal 1" }
@@ -781,10 +787,13 @@ class MyHashMap&lt;K, V&gt; (var capacity: Int = DEFAULT_CAPACITY,val loadFactor
 
     fun get(key: K?): V? {
         val index = hash(key)
-        val bucket: LinkedList&lt;Entry&lt;K?, V?&gt;&gt;? = buckets[index]
+        val bucket: MyLinkedList&lt;Entry&lt;K?, V?&gt;&gt;? = buckets[index]
 
         if (bucket != null) {
-            for (entry in bucket) if (entry.key == key) return entry.value
+            for(i in 0 until bucket.size) {
+                val entry = bucket.get(i)
+                if (entry?.key == key) return entry?.value;
+            }
         }
 
         return null
@@ -792,10 +801,14 @@ class MyHashMap&lt;K, V&gt; (var capacity: Int = DEFAULT_CAPACITY,val loadFactor
 
     fun containsKey(key: K?): Boolean {
         val index = hash(key)
-        val bucket: LinkedList&lt;Entry&lt;K?, V?&gt;&gt;? = buckets[index]
+        val bucket: MyLinkedList&lt;Entry&lt;K?, V?&gt;&gt;? = buckets[index]
 
-        if (bucket != null)
-            for (entry in bucket) if (entry.key == key) return true
+        if (bucket != null) {
+            for (i in 0 until bucket.size){
+                val entry = bucket.get(i)
+                if (entry?.key == key) return true
+            }
+        }
 
         return false
     }
@@ -807,19 +820,20 @@ class MyHashMap&lt;K, V&gt; (var capacity: Int = DEFAULT_CAPACITY,val loadFactor
 
         if (size &gt;= capacity * loadFactor) resize()
 
-        val bucket: LinkedList&lt;Entry&lt;K?, V?&gt;&gt;? = buckets[index]
+        val bucket: MyLinkedList&lt;Entry&lt;K?, V?&gt;&gt;? = buckets[index]
 
         if (containsKey(key)) {
-            for (entry in bucket!!) {
-                if (entry.key == key) {
-                    return entry.setValue(value)
-                }
+
+            for (i in 0 until bucket!!.size){
+                val entry = bucket.get(i)
+                if (entry?.key == key) return entry?.setValue(value)
             }
+
         } else {
 
-            if (bucket == null) buckets[index] = LinkedList&lt;Entry&lt;K?, V?&gt;&gt;()
+            if (bucket == null) buckets[index] = MyLinkedList()
 
-            buckets[index]!!.add(Entry(key, value))
+            buckets[index]?.addLast(Entry(key, value))
 
             size++
         }
@@ -830,10 +844,12 @@ class MyHashMap&lt;K, V&gt; (var capacity: Int = DEFAULT_CAPACITY,val loadFactor
     fun remove(key: K?): V? {
         if (containsKey(key)) {
             val index = hash(key)
-            val bucket: LinkedList&lt;Entry&lt;K?, V?&gt;&gt;? = buckets[index]
+            val bucket: MyLinkedList&lt;Entry&lt;K?, V?&gt;&gt;? = buckets[index]
 
-            for (i in bucket!!.indices) {
-                if (bucket[i].key == key) return bucket.removeAt(i).value
+            if(bucket != null)
+            for (i in 0 until  bucket.size) {
+                val entry = bucket.get(i)
+                if (entry?.key == key) return bucket.remove(i)?.value
             }
 
             size--
@@ -849,8 +865,8 @@ class MyHashMap&lt;K, V&gt; (var capacity: Int = DEFAULT_CAPACITY,val loadFactor
         var index = 0
         for (list in buckets) {
             if (list != null) {
-                for (entry in list) {
-                    entries[index++] = entry
+                for (i in 0 until list.size){
+                    entries[index++] = list.get(i)
                 }
             }
         }
@@ -866,8 +882,9 @@ class MyHashMap&lt;K, V&gt; (var capacity: Int = DEFAULT_CAPACITY,val loadFactor
 
         for (bucket in oldBuckets) {
             if (bucket != null) {
-                for (entry in bucket) {
-                    put(entry.key, entry.value)
+                for (i in 0 until bucket.size){
+                    val entry = bucket.get(i)
+                    put(entry?.key, entry?.value)
                 }
             }
         }
@@ -879,7 +896,12 @@ class MyHashMap&lt;K, V&gt; (var capacity: Int = DEFAULT_CAPACITY,val loadFactor
         sb.append("[ ")
 
         for (bucket in buckets) {
-            if (bucket != null) for (entry in bucket) sb.append(entry).append(" ")
+            if (bucket != null) {
+                for (i in 0 until bucket.size){
+                    val entry = bucket.get(i)
+                    sb.append(entry).append(" ")
+                }
+            }
         }
 
         sb.append(" ]")
@@ -904,7 +926,6 @@ class MyHashMap&lt;K, V&gt; (var capacity: Int = DEFAULT_CAPACITY,val loadFactor
         private const val DEFAULT_LOAD_FACTOR = 0.75f
     }
 }
-
         </pre>
         </div>
       </div>
@@ -998,6 +1019,8 @@ class MyHashMap {
     containsKey(key) {
             const index = this.hash(key);
             const bucket = this.buckets[index];
+
+            if(bucket == null) return false
 
             for (let i = 0; i &lt; bucket.getSize(); i++) {
                 if (bucket.get(i).getKey() === key) {

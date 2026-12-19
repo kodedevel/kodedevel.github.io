@@ -20,7 +20,7 @@
       "description": "آموزش کامل پیاده‌سازی لیست پیوندی (LinkedList) در ساختمان داده و استفاده از لیست پیوندی پیاده‌سازی شده در زبان های جاوا، کاتلین، جاوااسکریپت و پایتون.",
       "author": "یونس‌ سلیمانی",
       "datePublished": "2026-06-15",
-      "lastModified": "2026-12-18",
+      "lastModified": "2026-12-20",
       "imgCover": "/resources/image/data-structure/cover_linkedlist.png",
       "link": "/post/data-structure/linkedlist.html"
     },
@@ -47,7 +47,7 @@
       "description": "آموزش کامل پیاده‌سازی Map با جاوا، کاتلین، جاوااسکریپت و پایتون؛ و استفاده از Map پیاده‌سازی شده به صورت عملی.",
       "author": "یونس‌ سلیمانی",
       "datePublished": "2026-06-30",
-      "lastModified": "2026-09-01",
+      "lastModified": "2026-12-20",
       "imgCover": "/resources/image/data-structure/cover_map.png",
       "link": "/post/data-structure/map.html"
     },

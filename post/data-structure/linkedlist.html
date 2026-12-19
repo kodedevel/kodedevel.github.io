@@ -428,6 +428,7 @@ function remove(index: int): E {
 
   <section id="p6">
     <h2>پیاده‌سازی لیست پیوندی در زبان های برنامه نویسی</h2>
+    <blockquote>بسیاری از پیاده‌سازی های ساختمان داده با کمک لیست پیوندی پیاده‌سازی میشن.</blockquote>
 
     <p>میخوایم لیست پیوندی (LinkedList) رو به صورت عملی با استفاده از زبان های برنامه نویسی (جاوا، کاتلین، جاوااسکریپت و
       پایتون) پیاده‌سازی
@@ -437,7 +438,7 @@ function remove(index: int): E {
       بدید.</p>
 
 
-    <p>برای راحتی یک دسترسی سریع به پیاده‌سازی ها رو در زیر قرار داده ایم.</p>
+    <p>برای راحتی یک دسترسی سریع به پیاده‌سازی ها رو در زیر قرار داده ایم؛ همچنین میتونید سورس کد ها رو در <a href="https://github.com/kodedevel/Examples/tree/main/data-structure">گیت‌هاب</a> دانلود کنید.</p>
 
     <nav class="toc">
       <div>
@@ -469,6 +470,8 @@ function remove(index: int): E {
         <div class="snippet-container">
 
           <pre class="snippet Java">
+import java.util.NoSuchElementException;
+
 public class MyLinkedList&lt;E&gt; {
 
     private Node&lt;E&gt; firstNode;
@@ -476,8 +479,7 @@ public class MyLinkedList&lt;E&gt; {
 
     private int size;
 
-
-    public boolean isEmpty(){
+    public boolean isEmpty() {
         return size == 0;
     }
 
@@ -485,14 +487,14 @@ public class MyLinkedList&lt;E&gt; {
         return size;
     }
 
-    public void addFirst(E element){
+    public void addFirst(E element) {
 
         Node&lt;E&gt; newNode = new Node&lt;&gt;(element, null, null);
 
-        if (isEmpty()){
+        if (isEmpty()) {
             firstNode = newNode;
             lastNode = newNode;
-        }else{
+        } else {
             firstNode.prev = newNode;
             newNode.next = firstNode;
             firstNode = newNode;
@@ -501,13 +503,13 @@ public class MyLinkedList&lt;E&gt; {
         size++;
     }
 
-    public void addLast(E element){
+    public void addLast(E element) {
         Node&lt;E&gt; newNode = new Node&lt;&gt;(element, null, null);
 
-        if (isEmpty()){
+        if (isEmpty()) {
             firstNode = newNode;
             lastNode = newNode;
-        }else {
+        } else {
             lastNode.next = newNode;
             newNode.prev = lastNode;
             lastNode = newNode;
@@ -516,30 +518,35 @@ public class MyLinkedList&lt;E&gt; {
         size++;
     }
 
-    public E getFirst(){
-        if(isEmpty()) throw NoSuchElementException("The LinkedList is empty");
+    public E getFirst() {
+        if (isEmpty()) {
+            throw new NoSuchElementException("The LinkedList is empty");
+        }
 
         return firstNode.element;
     }
 
-    public E getLast(){
-        if(isEmpty()) throw NoSuchElementException("The LinkedList is empty");
+    public E getLast() {
+        if (isEmpty()) {
+            throw new NoSuchElementException("The LinkedList is empty");
+        }
 
         return lastNode.element;
     }
 
-    public E get(int index){
-        if (index &lt; 0 || index &gt; size - 1)
-            throw new IndexOutOfBoundsException("The index should be between 0 and " + (size -1));
+    public E get(int index) {
+        if (index &lt; 0 || index &gt; size - 1) {
+            throw new IndexOutOfBoundsException("The index should be between 0 and " + (size - 1));
+        }
 
         Node&lt;E&gt; node;
 
-        if (size == 1){
+        if (size == 1) {
             node = firstNode;
-        }else {
+        } else {
             int count = 0;
             Node&lt;E&gt; currentNode = firstNode;
-            while (count != index){
+            while (count != index) {
                 currentNode = currentNode.next;
                 count++;
             }
@@ -550,18 +557,19 @@ public class MyLinkedList&lt;E&gt; {
         return node.element;
     }
 
-    public E removeFirst(){
+    public E removeFirst() {
 
-        if (isEmpty())
+        if (isEmpty()) {
             throw new NoSuchElementException("The list is empty");
+        }
 
         Node&lt;E&gt; removedNode;
 
-        if (size == 1){
+        if (size == 1) {
             removedNode = firstNode;
             firstNode = null;
             lastNode = null;
-        }else {
+        } else {
             removedNode = firstNode;
             firstNode = firstNode.next;
             firstNode.prev = null;
@@ -571,19 +579,20 @@ public class MyLinkedList&lt;E&gt; {
         return removedNode.element;
     }
 
+    public void add(int index, E element) {
 
-    public void add(int index, E element){
+        if (index &lt; 0 || (index &gt;= size && size != 0)) {
+            throw new IndexOutOfBoundsException();
+        }
 
-        if (index &lt; 0 || (index &gt;= size &amp;&amp; size != 0)) throw new  IndexOutOfBoundsException();
+        Node&lt;E&gt; newNode = new Node&lt;&gt;(element, null, null);
 
-        Node&lt;E&gt; newNode = new Node&lt;&gt;(element);
-
-        if (index == 0){
+        if (index == 0) {
             addFirst(element);
-        }else {
+        } else {
             int count = 0;
             Node&lt;E&gt; currentNode = firstNode;
-            while (count != index){
+            while (count != index) {
                 currentNode = currentNode.next;
                 count++;
             }
@@ -596,38 +605,39 @@ public class MyLinkedList&lt;E&gt; {
             size++;
 
         }
-        
+
     }
 
-    public E remove(int index){
+    public E removeLast() {
+
+        if (size == 0) {
+            throw new NoSuchElementException("List is empty");
+        }
+
+        Node&lt;E&gt; removedNode = lastNode;
+
+        if (size == 1) {
+            firstNode = null;
+            lastNode = null;
+        } else {
+            Node&lt;E&gt; prevNode = lastNode.prev;
+            prevNode.next = null;
+            lastNode = prevNode;
+        }
+
+        size--;
+
+        return removedNode.element;
+    }
+
+    public E remove(int index) {
         //TODO Left as an exercise
 
         return null;
     }
 
-    public E removeLast(){
-
-        if (size == 0)
-            throw new NoSuchElementException("List is empty");
-
-        Node&lt;E&gt; removedNode = lastNode;
-
-        if (size == 1){
-            firstNode = null;
-            lastNode = null;
-        }else {
-            Node&lt;E&gt; prevNode = lastNode.prev;
-            prevNode.next = null;
-            lastNode = prevNode;
-        }
-        
-        size--;
-        
-        return removedNode.element;
-    }
-
-
     private static final class Node&lt;E&gt; {
+
         private final E element;
         private Node&lt;E&gt; next;
         private Node&lt;E&gt; prev;
@@ -640,10 +650,7 @@ public class MyLinkedList&lt;E&gt; {
 
     }
 }
-        </pre>
-
-
-
+          </pre>
         </div>
       </div>
     </section>
@@ -680,7 +687,6 @@ class MyLinkedList&lt;E&gt; {
         size++
     }
 
-
     fun addLast(element: E){
         if (size == 0){
             firstNode = Node(element)
@@ -707,7 +713,7 @@ class MyLinkedList&lt;E&gt; {
 
     fun get(index: Int): E? {
 
-        if (index !in 0..&lt;size)
+        if (index !in 0..&lt; size)
             throw IndexOutOfBoundsException("index should be between 0 to ${size - 1}")
 
         if (empty)
@@ -734,7 +740,7 @@ class MyLinkedList&lt;E&gt; {
         if (empty)
             throw NoSuchElementException("There's no element in list")
 
-        val node: Node&lt;E&gt;
+        val node: Node<E>
 
         if (size == 1) {
             node = firstNode!!
@@ -753,7 +759,7 @@ class MyLinkedList&lt;E&gt; {
 
     fun add(index: Int, element: E){
 
-        if (index &lt; 0 || (index &gt;= size &amp;&amp; size != 0)) throw IndexOutOfBoundsException()
+        if (index < 0 || (index >= size &amp;&amp; size != 0)) throw IndexOutOfBoundsException()
 
         val newNode: Node&lt;E&gt; = Node(element)
 
@@ -796,13 +802,30 @@ class MyLinkedList&lt;E&gt; {
 
         return removedNode!!.element
     }
- 
-    fun removeLast(index: Int): E? {
-        //TODO left as an exercise
-        return null
+
+    fun remove(index: Int): E? {
+
+        if (size == 0 || index &gt;= size || index &lt; 0) throw IllegalArgumentException("index is Zero or greater than or equals to size")
+
+        var count = 0
+        var currentNode = firstNode
+
+        while (count != index){
+            currentNode = currentNode?.next
+            count++
+        }
+
+        currentNode?.next?.prev = currentNode.prev
+        currentNode?.prev?.next = currentNode.next
+
+        size--
+
+        return currentNode?.element
+
     }
 
    private data class Node&lt;E&gt;(val element: E, var next: Node&lt;E&gt;? = null, var prev: Node&lt;E&gt;? = null)
+
 }
         </pre>
         </div>
