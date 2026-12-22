@@ -1,0 +1,538 @@
+---
+layout: default
+---
+
+<article>
+
+    <nav class="toc">
+        <div>دسترسی سریع</div>
+        <ul>
+            <li>
+                <a href="#p0">بررسی Lazy Layout ها</a>
+            </li>
+            <li>
+                <a href="#p1">استفاده از LazyColumn و LazyRow</a>
+            </li>
+            <li>
+                <a href="#p2">استفاده از LazyVerticalGrid و LazyHorizontalGrid</a>
+            </li>
+            <li>
+                <a href="#p3">Overload های تابع items</a>
+            </li>
+            <li>
+                <a href="#p4">مورد مطالعه (مثال) ها</a>
+            </li>
+            <li>
+                <a href="#p5">خلاصه</a>
+            </li>
+        </ul>
+    </nav>
+
+    <section id="p0">
+        <h2>بررسی Lazy Layout ها</h2>
+        <blockquote>از LazyColumn و LazyRow برای نمایش تعداد نامتناهی از Composable به صورت لیست استفاده میکنیم.</blockquote>
+
+        <p>قبلا گفتیم که برای نگهداری Composable ها به صورت عمودی یا افقی به ترتیب از <a
+                href="compose-layouts-basic.html">Column و Row</a> استفاده می‌کنیم.</p>
+        <p>استفاده از Column، Row و Grid در شرایطی که تعداد Composable هایی که میخوایم نمایش بدیم متناهی و کم باشه
+            کاربردیه اما در شرایطی که بخوایم تعداد زیادی از Composable ها رو به صورت لیست نمایش بدیم استفاده ازشون بهینه
+            نیست، چون تمام Composable ها به صورت یکجا در حافظه لود و نمابش داده میشن و باعث اشغال حافظه میشه و حتی ممکنه
+            به هنگ یا توقف برنامه منجر بشه.</p>
+
+        <p>برای نمایش تعداد زیادی از Composable ها به صورت لیست عمودی از <strong>LazyColumn</strong>، برای نمایش تعداد
+            زیادی از Composable ها به صورت لیست افقی از <strong>LazyRow</strong> استفاده میکنیم و از
+            <strong>LazyVerticalGrid</strong> و <strong>LazyHorizontalGrid</strong> برای نمایش Composable ها به صورت
+            شطرنجی در جهت عمودی و افقی استفاده می‌کنیم؛ عملکرد <strong>Lazy Layout</strong> ها به این صورته Composable
+            هایی که قراره در صفحه نمایش داده بشن رو در حافظه لود میکنن و هنگام اسکرول صفحه Composable های قبلی حذف و
+            Composable های جدید برای نمایش در حافظه لود میشن؛ این توابع جایگزین <strong>RecyclerView</strong> در نسخه
+            قدیمی تر <a href="/post/blog/frameworks.html">فریم‌ورک</a> اندروید هستن.
+        </p>
+
+        <p>به Composable هایی که در Lazy-Layout ها نمایش می‌دیم آیتم (item) گفته میشه.</p>
+
+    </section>
+
+    <section id="p1">
+        <h2>استفاده از LazyColumn و LazyRow</h2>
+        <blockquote>از LazyColumn برای نمایش Composable ها به صورت عمودی استفاده میکنیم و از LazyRow برای نمایش
+            Composable ها به صورت افقی.</blockquote>
+        <p>در زیر فرم کلی LazyColumn و LazyRow به صورت نمایش یک لیست از عناصر به صورت Text شرح داده شده است.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+val list = mutableListOf&lt;String&gt;(...)
+
+@Composable
+fun MyLazyColumn(modifier: Modifier = Modifier){
+    LazyColumn(modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally){
+        items(list){
+            Text(text = it)
+        }
+    }
+}
+
+@Composable
+fun MyLazyRow(modifier: Modifier = Modifier){
+    LazyRow(modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp) ,verticalAlignment = Alignment.CenterVertically){
+        items(list){
+            Text(text = it)
+        }
+    }
+}
+              </pre>
+            </div>
+        </div>
+
+        <p>در بالا list می‌تونه از نوع List یا Array باشه، it عنصر موجود در List است که در بالا عناصر String تعریف شدن و
+            بجای Text میتونیم از هر Composable دیگه ای برای نمایش آیتم های LazyColumn و LazyRow استفاده کنیم.</p>
+
+        <p>مثال</p>
+
+        <p>در مثال زیر میخوایم 100 عدد تصادفی بین 0 تا 1000 رو در LazyColumn نمایش بدیم.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                TestLazyColumn(
+                    modifier = Modifier.fillMaxSize().padding(innerPadding)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun LazyColumnTest(modifier: Modifier = Modifier){
+    val numbers = generateRandomNumbers()
+    LazyColumn(modifier) {
+        items(numbers) {
+            Text(
+                text = it.toString(),
+                modifier = Modifier.fillMaxWidth().padding(8.dp),
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+
+fun generateRandomNumbers(): MutableList<Int>{
+    val list = mutableListOf<Int>()
+    for (i in 0 until 100)
+        list.add((0..1000).random())
+
+
+    return list
+}
+                </pre>
+            </div>
+        </div>
+
+
+        <p>با استفاده از پارامتر <strong>state</strong> در Lazy Layout و LazyRow میتونیم مشخص کنیم شروع نمایش Lazy
+            Layout از آیتم چندم باشه.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+@Composable
+fun LazyColumnTest(modifier: Modifier = Modifier){
+    val state = rememberLazyListState(initialFirstVisibleItemIndex = 50, initialFirstVisibleItemScrollOffset = 0)
+    val numbers = generateRandomNumbers()
+    LazyColumn(modifier = modifier, state = state) {
+        items(numbers) { it ->
+                Text(text = it.toString(), modifier = Modifier.fillMaxWidth().padding(8.dp), textAlign = TextAlign.Center )
+        }
+    }
+}
+                </pre>
+            </div>
+        </div>
+
+    </section>
+    <section id="p2">
+        <h2>استفاده از LazyVerticalGrid و LazyHorizontalGrid</h2>
+
+        <blockquote>برای نمایش شطرنجی Composable ها به صورت عمودی از LazyVerticalGrid استفاده میکنیم و برای نمایش
+            Composable ها به صورت افقی از LazyHorizontalGrid استفاده میکنیم.</blockquote>
+
+        <p>اگه بخوایم Composable ها رو به صورت شطرنجی در جهت عمودی نمایش بدیم، بجای LazyColumn از
+            <strong>LazyVerticalGrid</strong> استفاده می کنیم و اگه بخوایم Composable ها رو به صورت شطرنجی و در جهت افقی
+            نمایش بدیم بجای LazyRow از <strong>LazyHorizontalGrid</strong> استفاده می‌کنیم.
+        </p>
+
+
+        <p>برای استفاده از LazyVerticalGrid و LazyHorizontalGrid مانند زیر عمل میکنیم.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+val list: MutableList&lt;String&gt; = mutableListOf()
+
+@Composable
+fun MyLazyVGrid(modifier: Modifier = Modifier){
+    LazyVerticalGrid(columns = GridCells.Fixed(4)){
+        items(list){
+            Text(text = it)
+        }
+    }    
+}
+
+@Composable
+fun MyLazyHGrid(modifier: Modifier = Modifier){
+    LazyVerticalGrid(rows = GridCells.Fixed(4)){
+        items(list){
+            Text(text = it)
+        }
+    }    
+}
+            </pre>
+            </div>
+        </div>
+
+        <p>در بالا با استفاده از پارامتر columns تعداد ستون هایی که Composable ها رو در LazyVerticalGrid نمایش میدن مشخص
+            میکنیم و با استفاده از پارامتر rows تعداد ردیف هایی که Composable ها رو نمایش میدن مشخص میکنیم؛ داخل
+            itemContent (پارامتر تابع items) Composable هایی که میخوایم نمایش داده بشن رو تعریف میکنیم و مقدار it عنصر
+            متغیر list است که در بالا Composable تعریف شده Text و عناصر list از نوع String هستن.</p>
+
+        <p>علاوه بر List میتونیم از Array هم به عنوان مقدار پارامتر items استفاده کنیم.</p>
+
+
+        <p>در مثال زیر میخوایم چندتا عدد تصادفی درست کنیم و در LazyVerticalGrid به صورت مربع های رنگی نمایش بدیم؛ در این
+            مثال رنگ ها و اعداد به صورت تصادفی تولید میشن.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                LazyGridTest(
+                    modifier = Modifier.fillMaxSize().padding(innerPadding)
+                )
+            }
+        }
+    }
+}
+
+
+@Composable
+fun LazyGridTest(modifier: Modifier = Modifier){
+    val numbers = generateRandomNumbers()
+    val context = LocalContext.current
+    LazyVerticalGrid(columns = GridCells.Fixed(4), modifier = modifier) {
+        items(numbers){
+            Text(text = it.toString(), modifier = Modifier.height(80.dp).background(color = Color(
+                red = Math.random().toFloat(),
+                green = Math.random().toFloat(),
+                blue = Math.random().toFloat(),
+                alpha = 1f
+            )).clickable(onClick = {
+                Toast.makeText(context, "Clicked on $it", Toast.LENGTH_SHORT).show()
+            }), textAlign = TextAlign.Center)
+        }
+    }
+}
+
+fun generateRandomNumbers(): MutableList<Int>{
+    val list = mutableListOf<Int>()
+    for (i in 0 until 100)
+        list.add((0..1000).random())
+
+
+    return list
+}
+            </pre>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="p3">
+        <h2>اورلود های تابع items</h2>
+
+        <p>همانطور که مشخصه تابع <strong>items</strong> بین تمام Lazy Layout ها مشترکه، برای تابع items یک <a
+                href="/post/kotlin/functions.html">اورلود</a> وجود داره که بجای پاس دادن List یا Array طولشونو پاس میدیم
+            و در itemContent مقدار it میشه ایندکسشون.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+@Composable
+fun LazyColumnTest(modifier: Modifier = Modifier){
+
+    val numbers = generateRandomNumbers()
+    
+    LazyColumn(modifier = modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        items(count = numbers.size){ 
+            index ->
+            Text(text = numbers[index].toString())
+        }
+    }
+}
+
+fun generateRandomNumbers(): MutableList<Int>{
+    val list = mutableListOf<Int>()
+    for (i in 0 until 100)
+        list.add((0..1000).random())
+    
+    return list
+}
+                    </pre>
+            </div>
+        </div>
+    </section>
+
+    <section id="p4">
+        <h2>مورد مطالعه (مثال) ها</h2>
+
+        <p>در این قسمت میخوایم یک لیست مخاطبین درست کنیم.</p>
+        <p>با توجه به اینکه کتابخونه های Contact در اندروید موضوع ما نیست، بنابراین با استفاده از کلاس Faker داده های
+            فیک ایجاد
+            میکنیم و به صورت دفترچه تلفن نمایش میدیم.</p>
+        <p>برای استفاده از کلاس Faker باید minSdk برنامه رو 26 بزاریم و Dependency زیر رو به پروژه اضافه کنیم.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+implementation("io.github.serpro69:kotlin-faker:2.0.0-rc.13")
+                </pre>
+            </div>
+        </div>
+
+        <p>برای تولید داده های فیک یک کلاس به نام Data ایجاد و کد های زیر رو داخلش بنویسید.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+import io.github.serpro69.kfaker.Faker
+import io.github.serpro69.kfaker.FakerConfig
+import kotlin.random.Random
+
+private val faker = Faker(FakerConfig.builder().withRandom(Random(200)).build())
+
+data class Contact(val firstname: String, val lastname: String, val phoneNumber: String)
+
+val contacts = createRandomContacts()
+
+private fun createRandomContacts(): MutableList<Contact>{
+
+    val list = mutableListOf<Contact>()
+
+    (0..200).forEach {
+        _ -&gt;
+        val name = faker.name
+        list.add(Contact(firstname = name.firstName(), lastname = name.lastName(), phoneNumber = faker.phoneNumber.phoneNumber()))
+    }
+    return list
+}
+                </pre>
+            </div>
+        </div>
+
+        <p>در فایل MainActivity کد های زیر رو بنویسید.</p>
+
+        <div class="sample">
+            <div class="snippet-container">
+                <pre class="snippet Kotlin">
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Call
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    ContactsDisplay(
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+        }
+    }
+}
+
+@Composable
+fun ContactsDisplay(modifier: Modifier = Modifier){
+    Contacts(
+        contactList = contacts,
+        modifier = modifier.fillMaxSize()
+    )
+}
+
+
+@Composable
+fun Contacts(contactList: List<Contact>, modifier: Modifier = Modifier){
+    val context = LocalContext.current
+    LazyColumn(modifier.background(color = Color(0xFFFAFAFA))) {
+        items(contactList){
+            SingleContact(contact = it, context = context)
+        }
+    }
+}
+
+@Composable
+fun SingleContact(modifier: Modifier = Modifier, contact: Contact, context: Context){
+    Row(modifier.fillMaxWidth().height(60.dp).padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = {
+            val intent = Intent(Intent.ACTION_DIAL)
+            intent.data = "tel:${contact.phoneNumber}".toUri()
+            context.startActivity(intent)
+        }) {
+            Icon(Icons.Default.Call, contentDescription = "Call ${contact.firstname}")
+        }
+        Text(text = contact.firstname, textAlign = TextAlign.Center)
+        Text(text = contact.lastname, textAlign = TextAlign.Center)
+        Text(text = contact.phoneNumber)
+    }
+
+    HorizontalDivider(thickness = 2.dp, color = Color(0xFFEEEEEE))
+
+}
+                </pre>
+            </div>
+        </div>
+
+        <p>با هربار اجرای برنامه یک سری مخاطب های تصادفی ایجاد میشه و توسط LazyColumn نمایش داده میشه.</p>
+
+        <figure>
+            <img src="/resources/image/android/fake_contact_app.png" alt="برنامه نمایش لیست مخاطبین در اندروید.">
+            <figcaption>برنامه نمایش لیست مخاطبین در اندروید.</figcaption>
+        </figure>
+
+    </section>
+
+
+    <section id="p5">
+        <h2>خلاصه</h2>
+        <ul>
+            <li>زمانی که بخوایم تعداد زیادی از Composable ها رو به صورت لیست نمایش بدیم از Lazy List ها استفاده میکنیم.
+            </li>
+            <li>از LazyColumn برای نمایش Composable ها در جهت عمودی استفاده میکنیم.</li>
+            <li>از LazyRow برای نمایش Composable ها به صورت لیست در جهت افقی استفاده میکنیم.</li>
+            <li>از LazyVerticalGrid برای نمایش Composable ها به صورت لیست شطرنجی در جهت عمودی استفاده میکنیم.</li>
+            <li>از LazyHorizontalGrid برای نمایش Composable ها به صورت لیست شطرنجی در جهت افقی استفاده میکنیم.</li>
+            <li>تابع items بین همه ی Lazy List ها مشترکه.</li>
+        </ul>
+    </section>
+
+</article>
+
+{% capture links %}
+<li>
+    <a href="/post/android/compose-layouts.html">استفاده از Box, Column و Row در کامپوز</a>
+</li>
+<li>
+    <a href="/post/kotlin/anonymous-function-and-lambda.html">توابع لفظی در کاتلین</a>
+</li>
+<li>
+    <a href="/post/kotlin/extension-function.html">اکستنشن ها در کاتلین</a>
+</li>
+<li>
+    <a href="/post/kotlin/higher-order-functions.html">توابع مرتبه بالا در کاتلین</a>
+</li>
+<li>
+    <a href="/post/android/compose-introduction.html">معرفی جت‌پک کامپوز</a>
+</li>
+<li>
+    <a href="/post/android/introduction.html">معرفی اندروید</a>
+</li>
+<li>
+    <a href="/post/kotlin/introduction.html">معرفی زبان کاتلین</a>
+</li>
+<li>
+    <a target="_blank" href="https://developer.android.com/develop/ui/compose/lists">مطالعه در وبسایت رسمی
+        اندروید</a>
+</li>
+{% endcapture %}
+
+{% include article-foot.html relative_links = links %}

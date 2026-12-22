@@ -100,6 +100,15 @@
       "link": "/post/android/compose-textfield.html"
     },
     {
+      "title": "جت‌پک کامپوز در اندروید: استفاده از LazyColumn, LazyRow, LazyGrid",
+      "description": "بررسی Lazy Layout ها در جت‌پک کامپوز؛ استفاده از LazyColumns، LazyRows، LazyVerticalGrid و LazyHorizontalGrid به همراه مثال های عملی.",
+      "author":"یونس سلیمانی",
+      "datePublished": "2026-12-22",
+      "lastModified": "",
+      "imgCover": "/resources/image/android/cover_compose_lazy_layouts.png",
+      "link": "/post/android/compose-lazy-layouts.html"
+    },
+    {
       "title": "دیتا بایندینگ در اندروید",
       "description": "با استفاده از کتابخونه ی دیتابایندینگ (Data Binding) در اندروید میتونیم UI رو به داده ها وصل کنید و به سادگی و با حداقل کد، ویو رو آپدیت کنیم در این مطلب به فعال سازی و پیاده سازی دیتابایندینگ در اندروید می پردازیم.",
       "author": "یونس سلیمانی",
