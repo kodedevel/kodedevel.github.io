@@ -32,20 +32,23 @@ layout: default
         <h2>بررسی Lazy Layout ها</h2>
         <blockquote>از Lazy Layout ها برای نمایش تعداد نامتناهی از Composable به صورت لیست استفاده میکنیم.</blockquote>
 
-        <p>برای نگهداری و نمایش یک یا چند Composable به ترتیب مشخص در صفحه از <strong>Layout</strong> ها استفاده میکنیم؛ استفاده از Column، Row و Grid در شرایطی که تعداد Composable ها متناهی و کم باشه
+        <p>برای نگهداری و نمایش یک یا چند Composable به ترتیب مشخص در صفحه از <strong>Layout</strong> ها استفاده میکنیم؛
+            استفاده از Column، Row و Grid در شرایطی که تعداد Composable ها متناهی و کم باشه
             کاربردیه اما در شرایطی که بخوایم تعداد زیادی از Composable ها رو به صورت لیست نمایش بدیم استفاده ازشون بهینه
-            نیست، چون تمام Composable ها به صورت یکجا در حافظه لود و نمابش داده میشن و باعث اشغال حافظه میشه و حتی ممکنه
+            نیست، چون تمام Composable ها به صورت یکجا در حافظه لود و نمایش داده میشن و باعث اشغال حافظه میشه و حتی ممکنه
             به هنگ یا توقف برنامه منجر بشه.</p>
 
-        <p>برای نمایش تعداد زیادی از Composable ها به صورت لیست عمودی از <strong>LazyColumn</strong>، برای نمایش تعداد
-            زیادی از Composable ها به صورت لیست افقی از <strong>LazyRow</strong>، برای نمایش Composable ها به صورت شطرنجی در جهت عمودی از
-            <strong>LazyVerticalGrid</strong> و برای نمایش Composable ها به صورت شطرنجی در جهت افقی از <strong>LazyHorizontalGrid</strong> استفاده می‌کنیم؛  عملکرد <strong>Lazy Layout</strong> ها به این صورته Composable
-            هایی که قراره در صفحه نمایش داده بشن رو در حافظه لود میشن و هنگام اسکرول صفحه Composable های قبلی حذف و
-            Composable های جدید با مقادیر جدید برای نمایش در حافظه لود میشن؛ این توابع جایگزین <strong>RecyclerView</strong> در نسخه
+        <p>برای نمایش تعداد زیادی از Composable ها به صورت لیست عمودی از <strong>LazyColumn</strong>، به صورت لیست افقی
+            از <strong>LazyRow</strong>، به صورت شطرنجی در جهت عمودی از
+            <strong>LazyVerticalGrid</strong> و به صورت شطرنجی در جهت افقی از <strong>LazyHorizontalGrid</strong>
+            استفاده می‌کنیم؛ عملکرد <strong>Lazy Layout</strong> ها به این صورته Composable
+            هایی که قراره در صفحه نمایش داده بشن در حافظه لود میشن و هنگام اسکرول صفحه Composable های قبلی حذف و
+            Composable های جدید با مقادیر جدید برای نمایش در حافظه لود میشن؛ این توابع جایگزین
+            <strong>RecyclerView</strong> در نسخه
             قدیمی تر <a href="/post/blog/frameworks.html">فریم‌ورک</a> اندروید هستن.
         </p>
 
-        <p>به Composable هایی که در Lazy Layout ها نمایش می‌دیم آیتم (item) گفته میشه.</p>
+        <p>به Composable هایی که در Lazy Layout ها نمایش داده میشن، <strong>آیتم (Item)</strong> گفته میشه.</p>
 
     </section>
 
@@ -53,7 +56,7 @@ layout: default
         <h2>استفاده از LazyColumn و LazyRow</h2>
         <blockquote>از LazyColumn برای نمایش Composable ها به صورت عمودی استفاده میکنیم و از LazyRow برای نمایش
             Composable ها به صورت افقی.</blockquote>
-        <p>در زیر فرم کلی LazyColumn و LazyRow به صورت نمایش یک لیست از عناصر به صورت Text شرح داده شده است.</p>
+        <p>در زیر فرم کلی LazyColumn و LazyRow به صورت نمایش یک لیست از String ها به صورت Text شرح داده شده است.</p>
 
         <div class="sample">
             <div class="snippet-container">
@@ -81,8 +84,10 @@ fun MyLazyRow(modifier: Modifier = Modifier){
             </div>
         </div>
 
-        <p>در بالا list می‌تونه از نوع List یا Array باشه، it عنصر موجود در List است که در بالا عناصر String تعریف شدن و
-            بجای Text میتونیم از هر Composable دیگه ای برای نمایش آیتم های LazyColumn و LazyRow استفاده کنیم.</p>
+        <p>در بالا list می‌تونه از نوع List یا Array باشه، it عنصر String موجود در List است.
+        </p>
+
+        <p>در بالا بجای Text میتونیم از هر Composable دیگه ای برای نمایش آیتم ها در LazyColumn و LazyRow استفاده کنیم.</p>
 
         <p>در مثال زیر میخوایم 100 عدد تصادفی بین 0 تا 1000 رو در LazyColumn نمایش بدیم.</p>
 
@@ -150,8 +155,8 @@ fun generateRandomNumbers(): MutableList<Int>{
             </div>
         </div>
 
-
-        <p>با استفاده از پارامتر <strong>state</strong> میتونیم موقعیت اسکرول رو مشخص کنیم (که از آیتم چندم شروع بشه)</p>
+        <p>با استفاده از پارامتر <strong>state</strong> میتونیم موقعیت اسکرول رو مشخص کنیم (که از آیتم چندم شروع بشه)
+        </p>
 
         <div class="sample">
             <div class="snippet-container">
@@ -170,7 +175,8 @@ fun LazyColumnTest(modifier: Modifier = Modifier){
             </div>
         </div>
 
-        <p>در بالا متغیر state رو با تابع <strong>rememberLazyListState</strong> تعریف کردیم با استفاده از تابع rememberLazyListState میتونیم موقعیت اسکرول رو حفظ کنیم.</p>
+        <p>در بالا متغیر state رو با تابع <strong>rememberLazyListState</strong> تعریف کردیم با استفاده از تابع
+            rememberLazyListState میتونیم موقعیت اسکرول رو حفظ کنیم.</p>
 
     </section>
     <section id="p2">
@@ -222,7 +228,8 @@ fun MyLazyHGrid(modifier: Modifier = Modifier){
             itemContent (پارامتر تابع items) Composable هایی که میخوایم نمایش داده بشن رو تعریف میکنیم و مقدار it عنصر
             متغیر list است که در بالا Composable تعریف شده Text و عناصر list از نوع String هستن.</p>
 
-        <p>میتونیم بجای <strong>GridCells.Fixed</strong> از <strong>GridCells.Adaptive</strong> استفاده کنیم، تا بر اساس حداقل سایزی
+        <p>میتونیم بجای <strong>GridCells.Fixed</strong> از <strong>GridCells.Adaptive</strong> استفاده کنیم، تا بر اساس
+            حداقل سایزی
             که برای Cell (Composable) ها تعریف
             کردیم اونا رو تو صفحه جا بده.</p>
 
@@ -314,10 +321,9 @@ fun generateRandomNumbers(): MutableList<Int>{
     </section>
 
     <section id="p3">
-        <h2>اورلود های تابع items</h2>
+        <h2>Overload های تابع items</h2>
 
-        <p>همانطور که مشخصه تابع <strong>items</strong> بین تمام Lazy Layout ها مشترکه، برای تابع items یک <a
-                href="/post/kotlin/functions.html">اورلود</a> وجود داره که بجای پاس دادن List یا Array طولشونو پاس میدیم
+        <p>همانطور که مشخصه تابع <strong>items</strong> بین تمام Lazy Layout ها مشترکه، برای تابع items یک <strong>Overload</strong> وجود داره که بجای پاس دادن List یا Array طولشونو پاس میدیم
             و در itemContent مقدار it میشه ایندکسشون.</p>
 
         <div class="sample">
@@ -499,13 +505,14 @@ fun SingleContact(modifier: Modifier = Modifier, contact: Contact, context: Cont
     <section id="p5">
         <h2>خلاصه</h2>
         <ul>
-            <li>زمانی که بخوایم تعداد زیادی از Composable ها رو به صورت لیست نمایش بدیم از Lazy Layout ها استفاده میکنیم.
+            <li>زمانی که بخوایم تعداد زیادی از Composable ها رو به صورت لیست نمایش بدیم از Lazy Layout ها استفاده
+                میکنیم.
             </li>
             <li>از LazyColumn برای نمایش Composable ها در جهت عمودی استفاده میکنیم.</li>
             <li>از LazyRow برای نمایش Composable ها به صورت لیست در جهت افقی استفاده میکنیم.</li>
             <li>از LazyVerticalGrid برای نمایش Composable ها به صورت لیست شطرنجی در جهت عمودی استفاده میکنیم.</li>
             <li>از LazyHorizontalGrid برای نمایش Composable ها به صورت لیست شطرنجی در جهت افقی استفاده میکنیم.</li>
-            <li>تابع items بین همه ی Lazy List ها مشترکه.</li>
+            <li>تابع items بین همه ی Lazy Layout ها مشترکه.</li>
         </ul>
     </section>
 
