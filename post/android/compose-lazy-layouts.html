@@ -32,19 +32,16 @@ layout: default
         <h2>بررسی Lazy Layout ها</h2>
         <blockquote>از Lazy Layout ها برای نمایش تعداد نامتناهی از Composable به صورت لیست استفاده میکنیم.</blockquote>
 
-        <p>قبلا گفتیم که برای نگهداری Composable ها به صورت عمودی یا افقی به ترتیب از <a
-                href="compose-layouts-basic.html">Column و Row</a> استفاده می‌کنیم.</p>
-        <p>استفاده از Column، Row و Grid در شرایطی که تعداد Composable هایی که میخوایم نمایش بدیم متناهی و کم باشه
+        <p>برای نگهداری و نمایش یک یا چند Composable به ترتیب مشخص در صفحه از <strong>Layout</strong> ها استفاده میکنیم؛ استفاده از Column، Row و Grid در شرایطی که تعداد Composable ها متناهی و کم باشه
             کاربردیه اما در شرایطی که بخوایم تعداد زیادی از Composable ها رو به صورت لیست نمایش بدیم استفاده ازشون بهینه
             نیست، چون تمام Composable ها به صورت یکجا در حافظه لود و نمابش داده میشن و باعث اشغال حافظه میشه و حتی ممکنه
             به هنگ یا توقف برنامه منجر بشه.</p>
 
         <p>برای نمایش تعداد زیادی از Composable ها به صورت لیست عمودی از <strong>LazyColumn</strong>، برای نمایش تعداد
-            زیادی از Composable ها به صورت لیست افقی از <strong>LazyRow</strong> استفاده میکنیم و از
-            <strong>LazyVerticalGrid</strong> و <strong>LazyHorizontalGrid</strong> برای نمایش Composable ها به صورت
-            شطرنجی در جهت عمودی و افقی استفاده می‌کنیم؛ عملکرد <strong>Lazy Layout</strong> ها به این صورته Composable
-            هایی که قراره در صفحه نمایش داده بشن رو در حافظه لود میکنن و هنگام اسکرول صفحه Composable های قبلی حذف و
-            Composable های جدید برای نمایش در حافظه لود میشن؛ این توابع جایگزین <strong>RecyclerView</strong> در نسخه
+            زیادی از Composable ها به صورت لیست افقی از <strong>LazyRow</strong>، برای نمایش Composable ها به صورت شطرنجی در جهت عمودی از
+            <strong>LazyVerticalGrid</strong> و برای نمایش Composable ها به صورت شطرنجی در جهت افقی از <strong>LazyHorizontalGrid</strong> استفاده می‌کنیم؛  عملکرد <strong>Lazy Layout</strong> ها به این صورته Composable
+            هایی که قراره در صفحه نمایش داده بشن رو در حافظه لود میشن و هنگام اسکرول صفحه Composable های قبلی حذف و
+            Composable های جدید با مقادیر جدید برای نمایش در حافظه لود میشن؛ این توابع جایگزین <strong>RecyclerView</strong> در نسخه
             قدیمی تر <a href="/post/blog/frameworks.html">فریم‌ورک</a> اندروید هستن.
         </p>
 
@@ -86,8 +83,6 @@ fun MyLazyRow(modifier: Modifier = Modifier){
 
         <p>در بالا list می‌تونه از نوع List یا Array باشه، it عنصر موجود در List است که در بالا عناصر String تعریف شدن و
             بجای Text میتونیم از هر Composable دیگه ای برای نمایش آیتم های LazyColumn و LazyRow استفاده کنیم.</p>
-
-        <p>مثال</p>
 
         <p>در مثال زیر میخوایم 100 عدد تصادفی بین 0 تا 1000 رو در LazyColumn نمایش بدیم.</p>
 
@@ -189,9 +184,9 @@ fun LazyColumnTest(modifier: Modifier = Modifier){
             نمایش بدیم بجای LazyRow از <strong>LazyHorizontalGrid</strong> استفاده می‌کنیم.
         </p>
 
-        <aside>
-            <p>توجه</p>
-            <p>در Grid ها به هر خونه ای که Composable داخلش قرار داره Cell گفته میشه.</p>
+        <aside class="note">
+            <p class="note-head">توجه</p>
+            <p>در Grid ها به هر خونه ای که Composable داخلش قرار داره <strong>Cell</strong> گفته میشه.</p>
         </aside>
 
         <p>برای استفاده از LazyVerticalGrid و LazyHorizontalGrid مانند زیر عمل میکنیم.</p>
@@ -227,10 +222,11 @@ fun MyLazyHGrid(modifier: Modifier = Modifier){
             itemContent (پارامتر تابع items) Composable هایی که میخوایم نمایش داده بشن رو تعریف میکنیم و مقدار it عنصر
             متغیر list است که در بالا Composable تعریف شده Text و عناصر list از نوع String هستن.</p>
 
-        <p>میتونیم بجای <strong>GridCells.Fixed</strong> از <strong>GridCells.Adaptive</strong> تا بر اساس حداقل سایزی
+        <p>میتونیم بجای <strong>GridCells.Fixed</strong> از <strong>GridCells.Adaptive</strong> استفاده کنیم، تا بر اساس حداقل سایزی
             که برای Cell (Composable) ها تعریف
             کردیم اونا رو تو صفحه جا بده.</p>
-        <p>علاوه بر List میتونیم از Array هم به عنوان مقدار پارامتر items استفاده کنیم.</p>
+
+        <p>علاوه بر List میتونیم از Array نیز به عنوان مقدار پارامتر items استفاده کنیم.</p>
 
 
         <p>در مثال زیر میخوایم چندتا عدد تصادفی درست کنیم و در LazyVerticalGrid به صورت مربع های رنگی نمایش بدیم؛ در این
@@ -269,6 +265,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlin.random.Random
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -284,7 +281,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-
 @Composable
 fun LazyGridTest(modifier: Modifier = Modifier){
     val numbers = generateRandomNumbers()
@@ -292,9 +288,9 @@ fun LazyGridTest(modifier: Modifier = Modifier){
     LazyVerticalGrid(columns = GridCells.Fixed(4), modifier = modifier) {
         items(numbers){
             Text(text = it.toString(), modifier = Modifier.height(80.dp).background(color = Color(
-                red = Math.random().toFloat(),
-                green = Math.random().toFloat(),
-                blue = Math.random().toFloat(),
+                red = Random.nextFloat(),
+                green = Random.nextFloat(),
+                blue = Random.nextFloat(),
                 alpha = 1f
             )).clickable(onClick = {
                 Toast.makeText(context, "Clicked on $it", Toast.LENGTH_SHORT).show()
@@ -503,7 +499,7 @@ fun SingleContact(modifier: Modifier = Modifier, contact: Contact, context: Cont
     <section id="p5">
         <h2>خلاصه</h2>
         <ul>
-            <li>زمانی که بخوایم تعداد زیادی از Composable ها رو به صورت لیست نمایش بدیم از Lazy List ها استفاده میکنیم.
+            <li>زمانی که بخوایم تعداد زیادی از Composable ها رو به صورت لیست نمایش بدیم از Lazy Layout ها استفاده میکنیم.
             </li>
             <li>از LazyColumn برای نمایش Composable ها در جهت عمودی استفاده میکنیم.</li>
             <li>از LazyRow برای نمایش Composable ها به صورت لیست در جهت افقی استفاده میکنیم.</li>
@@ -521,9 +517,6 @@ fun SingleContact(modifier: Modifier = Modifier, contact: Contact, context: Cont
 </li>
 <li>
     <a href="/post/kotlin/anonymous-function-and-lambda.html">توابع لفظی در کاتلین</a>
-</li>
-<li>
-    <a href="/post/kotlin/extension-function.html">اکستنشن ها در کاتلین</a>
 </li>
 <li>
     <a href="/post/kotlin/higher-order-functions.html">توابع مرتبه بالا در کاتلین</a>
