@@ -30,7 +30,7 @@ layout: default
 
     <section id="p0">
         <h2>بررسی Lazy Layout ها</h2>
-        <blockquote>از LazyColumn و LazyRow برای نمایش تعداد نامتناهی از Composable به صورت لیست استفاده میکنیم.</blockquote>
+        <blockquote>از Lazy Layout ها برای نمایش تعداد نامتناهی از Composable به صورت لیست استفاده میکنیم.</blockquote>
 
         <p>قبلا گفتیم که برای نگهداری Composable ها به صورت عمودی یا افقی به ترتیب از <a
                 href="compose-layouts-basic.html">Column و Row</a> استفاده می‌کنیم.</p>
@@ -48,7 +48,7 @@ layout: default
             قدیمی تر <a href="/post/blog/frameworks.html">فریم‌ورک</a> اندروید هستن.
         </p>
 
-        <p>به Composable هایی که در Lazy-Layout ها نمایش می‌دیم آیتم (item) گفته میشه.</p>
+        <p>به Composable هایی که در Lazy Layout ها نمایش می‌دیم آیتم (item) گفته میشه.</p>
 
     </section>
 
@@ -156,8 +156,7 @@ fun generateRandomNumbers(): MutableList<Int>{
         </div>
 
 
-        <p>با استفاده از پارامتر <strong>state</strong> در Lazy Layout و LazyRow میتونیم مشخص کنیم شروع نمایش Lazy
-            Layout از آیتم چندم باشه.</p>
+        <p>با استفاده از پارامتر <strong>state</strong> میتونیم موقعیت اسکرول رو مشخص کنیم (که از آیتم چندم شروع بشه)</p>
 
         <div class="sample">
             <div class="snippet-container">
@@ -176,6 +175,8 @@ fun LazyColumnTest(modifier: Modifier = Modifier){
             </div>
         </div>
 
+        <p>در بالا متغیر state رو با تابع <strong>rememberLazyListState</strong> تعریف کردیم با استفاده از تابع rememberLazyListState میتونیم موقعیت اسکرول رو حفظ کنیم.</p>
+
     </section>
     <section id="p2">
         <h2>استفاده از LazyVerticalGrid و LazyHorizontalGrid</h2>
@@ -188,6 +189,10 @@ fun LazyColumnTest(modifier: Modifier = Modifier){
             نمایش بدیم بجای LazyRow از <strong>LazyHorizontalGrid</strong> استفاده می‌کنیم.
         </p>
 
+        <aside>
+            <p>توجه</p>
+            <p>در Grid ها به هر خونه ای که Composable داخلش قرار داره Cell گفته میشه.</p>
+        </aside>
 
         <p>برای استفاده از LazyVerticalGrid و LazyHorizontalGrid مانند زیر عمل میکنیم.</p>
 
@@ -207,7 +212,7 @@ fun MyLazyVGrid(modifier: Modifier = Modifier){
 
 @Composable
 fun MyLazyHGrid(modifier: Modifier = Modifier){
-    LazyVerticalGrid(rows = GridCells.Fixed(4)){
+    LazyHorizontalGrid(rows = GridCells.Fixed(4)){
         items(list){
             Text(text = it)
         }
@@ -222,6 +227,9 @@ fun MyLazyHGrid(modifier: Modifier = Modifier){
             itemContent (پارامتر تابع items) Composable هایی که میخوایم نمایش داده بشن رو تعریف میکنیم و مقدار it عنصر
             متغیر list است که در بالا Composable تعریف شده Text و عناصر list از نوع String هستن.</p>
 
+        <p>میتونیم بجای <strong>GridCells.Fixed</strong> از <strong>GridCells.Adaptive</strong> تا بر اساس حداقل سایزی
+            که برای Cell (Composable) ها تعریف
+            کردیم اونا رو تو صفحه جا بده.</p>
         <p>علاوه بر List میتونیم از Array هم به عنوان مقدار پارامتر items استفاده کنیم.</p>
 
 
